@@ -1086,7 +1086,7 @@ function crearRegistro(p, variante, disenoId) {
   return {
     id: p.id,
     productoVarianteId: variante.id,
-    disenoId: disenoId,
+    disenioId: disenoId,
     nombre: p.nombre,
     cantidad: p.cantidad,
     precio: precioUnitario(p),

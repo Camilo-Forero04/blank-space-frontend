@@ -234,11 +234,12 @@ document.addEventListener("DOMContentLoaded", function () {
             throw new Error(`No se encontró variante para "${item.nombre}" (${item.talla || ""} ${item.color || ""}).`)
           }
 
+          const disenioId = item.disenioId ?? item.disenoId;
           await pedir("/api/detalle_pedidos", {
             metodo: "POST",
             cuerpo: {
               cantidad: Number(item.cantidad),
-              disenioId: item.disenioId ? Number(item.disenioId) : null,
+              disenioId: disenioId ? Number(disenioId) : null,
               productoVarianteId: Number(productoVarianteId),
               pedidoId: Number(pedidoId)
             }
