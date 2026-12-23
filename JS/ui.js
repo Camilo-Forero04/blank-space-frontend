@@ -89,16 +89,21 @@ export function prepararEncabezado() {
         }
     });
 
-    // Sincronizar contador del carrito en navbar
-    try {
-        const pedido = JSON.parse(localStorage.getItem('miPedido')) || [];
-        const totalItems = pedido.reduce((acc, item) => acc + Number(item.cantidad || 1), 0);
-        document.querySelectorAll('.carrito .badge').forEach(badge => {
-            badge.textContent = totalItems > 0 ? String(totalItems) : '';
-        });
-    } catch {
-        // Ignorar si localStorage no está disponible
-    }
+    // Sincronizar contador del carrito en navbar (también al volver con Atrás / bfcache)
+    const sincronizarBadgeCarrito = () => {
+        try {
+            const pedido = JSON.parse(localStorage.getItem('miPedido')) || [];
+            const totalItems = pedido.reduce((acc, item) => acc + Number(item.cantidad || 1), 0);
+            document.querySelectorAll('.carrito .badge').forEach(badge => {
+                badge.textContent = totalItems > 0 ? String(totalItems) : '';
+            });
+        } catch {
+            // Ignorar si localStorage no está disponible
+        }
+    };
+    sincronizarBadgeCarrito();
+    window.addEventListener('pageshow', sincronizarBadgeCarrito);
+    window.addEventListener('storage', sincronizarBadgeCarrito);
 
     // Respetar prefers-reduced-motion y conectar botón de pausa/reanudación en carruseles
     const prefiereSinMovimiento = Boolean(
