@@ -149,6 +149,24 @@ export function prepararEncabezado() {
         rol.textContent = NOMBRES_DE_ROL[usuario.rol] ?? usuario.rol;
         quien.append(rol);
     }
+
+    const accionesNav = document.querySelector('.navbar-acciones');
+    if (usuario && accionesNav && !accionesNav.querySelector('.btn-nav-pedidos')) {
+        const enlacePedidos = document.createElement('a');
+        enlacePedidos.href = `${base}HTML/mis-pedidos.html`;
+        enlacePedidos.className = 'btn-nav-admin btn-nav-pedidos';
+        if (pagina === 'mis-pedidos.html') {
+            enlacePedidos.setAttribute('aria-current', 'page');
+        }
+        enlacePedidos.innerHTML = '<i class="bi bi-bag-check" aria-hidden="true"></i><span>Mis pedidos</span>';
+        const bloqueSesion = accionesNav.querySelector('.navbar-sesion');
+        if (bloqueSesion) {
+            accionesNav.insertBefore(enlacePedidos, bloqueSesion);
+        } else {
+            accionesNav.append(enlacePedidos);
+        }
+    }
+
     document.querySelector('#salir')?.addEventListener('click', () => {
         cerrarSesion();
         location.href = `${base}index.html`;
