@@ -1,0 +1,357 @@
+/* ==========================================================================
+   BLANK SPACE — Carrito de compras
+   ========================================================================== */
+
+/* ================= CARRITO DE COMPRAS ================= */
+.item-carrito {
+  height: auto;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.item-carrito:hover {
+  border-color: var(--tomato);
+}
+
+.item-carrito-img {
+  width: 115px;
+  height: 115px;
+  object-fit: cover;
+  border-radius: 12px;
+  background-color: var(--charcoal-blue);
+  flex-shrink: 0;
+}
+
+.control-cantidad {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--charcoal-blue);
+  border-radius: 20px;
+  padding: 2px;
+  border: 1px solid var(--white-10);
+}
+
+.control-cantidad button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--white);
+  font-weight: 700;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.control-cantidad button:hover {
+  background-color: var(--tomato);
+  color: var(--shadow-gray);
+}
+
+.control-cantidad span {
+  width: 36px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.btn-eliminar-item {
+  min-width: 44px;
+  min-height: 44px;
+  background: none;
+  border: none;
+  color: var(--text-muted-dark);
+  font-size: 1.1rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-eliminar-item:hover {
+  color: var(--tomato);
+  transform: scale(1.08);
+}
+
+.input-cupon {
+  background-color: var(--charcoal-blue);
+  border: 1px solid var(--white-10);
+  color: var(--white);
+  border-radius: 20px;
+  font-size: 13px;
+  padding: 6px 14px;
+}
+
+.input-cupon::placeholder {
+  color: var(--white-40);
+}
+
+.input-cupon:focus {
+  background-color: var(--charcoal-blue);
+  color: var(--white);
+  border-color: var(--tomato);
+  box-shadow: 0 0 0 3px var(--tomato-20);
+}
+
+.btn-agregar {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  background-color: var(--tomato);
+  color: var(--shadow-gray);
+  border: 1px solid var(--tomato);
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-agregar:hover {
+  background-color: var(--charcoal-blue);
+  border-color: var(--tomato);
+  color: var(--white);
+}
+
+.btn-agregar.en-lista {
+  background-color: var(--charcoal-blue);
+  border-color: var(--white-35);
+  color: var(--white);
+}
+
+.btn-agregar.en-lista:hover {
+  background-color: var(--tomato);
+  border-color: var(--tomato);
+  color: var(--shadow-gray);
+}
+
+
+/* Superficies y sombras unificadas del carrito */
+.tarjeta {
+  border: 2px solid var(--shadow-gray);
+  box-shadow: 4px 4px 0 var(--shadow-gray);
+}
+
+@media (min-width: 768px) {
+  .tarjeta {
+    box-shadow: 8px 8px 0 var(--shadow-gray);
+  }
+}
+
+/* Carrito: resumen blanco sin muescas, placeholders AA y cards dinámicas unificadas */
+.sin-resultados {
+  background-color: var(--white);
+  color: var(--shadow-gray);
+  padding: 48px 24px;
+}
+
+.sin-resultados .subtitulo-catalogo {
+  font-size: 16px;
+  color: var(--charcoal-blue);
+  opacity: 1;
+}
+
+#carrito-vacio .btn-pedido {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 28px;
+  background-color: var(--tomato);
+  color: var(--shadow-gray);
+  border: 2px solid var(--shadow-gray);
+  box-shadow: 4px 4px 0 var(--shadow-gray);
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+#carrito-vacio .btn-pedido:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--shadow-gray);
+}
+
+.resumen-carrito-card {
+  background-color: var(--white);
+  color: var(--shadow-gray);
+  padding: 24px;
+}
+
+.resumen-carrito-card .tarjeta-header {
+  border-bottom: 2px solid var(--soft-linen);
+}
+
+.resumen-carrito-card .tarjeta-titulo {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--shadow-gray);
+}
+
+.resumen-carrito-card .icono-resumen {
+  background-color: var(--glaucous-pill);
+  color: var(--shadow-gray);
+  border: 2px solid var(--shadow-gray);
+  border-radius: 0;
+  width: 40px;
+  height: 40px;
+}
+
+.resumen-carrito-card .resumen-fila-etiqueta {
+  color: var(--charcoal-blue);
+  font-size: 16px;
+}
+
+.resumen-carrito-card .resumen-fila-valor {
+  color: var(--shadow-gray);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.resumen-carrito-card .resumen-descuento-valor {
+  color: var(--tomato-ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.resumen-carrito-card .caja {
+  background-color: var(--soft-linen);
+  color: var(--shadow-gray);
+  border: 2px solid var(--shadow-gray);
+  padding: 12px 16px;
+}
+
+.resumen-carrito-card .caja .texto-tomato {
+  color: var(--tomato-ink) !important;
+}
+
+.resumen-carrito-card #datos-envio-pedido {
+  border-top: 2px solid var(--soft-linen) !important;
+}
+
+.resumen-carrito-card #datos-envio-pedido h3 {
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--shadow-gray);
+}
+
+.resumen-carrito-card #datos-envio-pedido .form-label {
+  font-family: var(--font-title);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--shadow-gray);
+}
+
+.resumen-carrito-card #datos-envio-pedido .form-control {
+  min-height: 44px;
+  border-radius: 0;
+  border: 2px solid var(--shadow-gray);
+  background-color: var(--white);
+  color: var(--shadow-gray);
+  font-size: 16px;
+}
+
+.resumen-carrito-card #datos-envio-pedido .form-control::placeholder {
+  color: var(--text-placeholder);
+  opacity: 1;
+}
+
+.resumen-carrito-card #datos-envio-pedido .form-control:focus {
+  border-color: var(--tomato-ink);
+  box-shadow: 0 0 0 3px var(--tomato-20);
+}
+
+.resumen-carrito-card #btn-finalizar-pedido {
+  min-height: 48px;
+  padding: 12px 24px;
+  background-color: var(--tomato);
+  color: var(--shadow-gray);
+  border: 2px solid var(--shadow-gray);
+  box-shadow: 4px 4px 0 var(--shadow-gray);
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.resumen-carrito-card #btn-finalizar-pedido:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--shadow-gray);
+}
+
+.resumen-carrito-card #btn-finalizar-pedido:disabled {
+  background-color: var(--soft-linen);
+  border-color: var(--charcoal-blue);
+  color: var(--charcoal-blue);
+  box-shadow: none;
+  opacity: 0.85;
+}
+
+.resumen-carrito-card .tarjeta-footer {
+  border-top: 2px solid var(--soft-linen);
+  color: var(--charcoal-blue);
+  font-size: 14px;
+}
+
+/* Cards dinámicas inyectadas por JS/paginas/carrito.js (estilizadas sin cambiar lógica JS) */
+#contenedor-cards-dinamicas .card {
+  border: 2px solid var(--shadow-gray) !important;
+  box-shadow: 4px 4px 0 var(--shadow-gray) !important;
+  background-color: var(--white) !important;
+}
+
+@media (min-width: 768px) {
+  #contenedor-cards-dinamicas .card {
+    box-shadow: 8px 8px 0 var(--shadow-gray) !important;
+  }
+}
+
+#contenedor-cards-dinamicas img.rounded {
+  border-radius: 0 !important;
+  border: 2px solid var(--shadow-gray) !important;
+}
+
+#contenedor-cards-dinamicas .text-info {
+  color: var(--tomato-ink) !important;
+  font-weight: 600;
+}
+
+#contenedor-cards-dinamicas .badge.bg-secondary {
+  background-color: var(--soft-linen) !important;
+  color: var(--shadow-gray) !important;
+  border: 1.5px solid var(--shadow-gray);
+  border-radius: 0;
+}
+
+#contenedor-cards-dinamicas .btn-outline-danger {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 999px !important;
+  border: 2px solid var(--shadow-gray) !important;
+  color: var(--shadow-gray) !important;
+  background-color: var(--white) !important;
+}
+
+#contenedor-cards-dinamicas .btn-outline-danger:hover {
+  background-color: var(--status-danger) !important;
+  border-color: var(--status-danger) !important;
+  color: var(--white) !important;
+}
+
+.item-carrito-img {
+  border-radius: 0;
+  border: 2px solid var(--shadow-gray);
+}
+
+
+/* Estilos específicos del carrito (sin duplicar CSS/estilos.css) */
+.text-tomato {
+  color: var(--tomato-ink);
+}
+
+/* Mantener el navbar siempre por encima del resumen sticky al hacer scroll */
+.navbar-bs.sticky-top {
+  z-index: 1030;
+}
+
+@media (min-width: 992px) {
+  aside .tarjeta.sticky-lg-top {
+    z-index: 10;
+    top: 96px !important;
+  }
+}

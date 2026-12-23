@@ -1,0 +1,411 @@
+/* ==========================================================================
+   BLANK SPACE — Taller 2D (Mesa de diseño, controles y vista previa)
+   ========================================================================== */
+
+.contenedor-panel {
+  background-color: var(--charcoal-blue);
+}
+
+#btn-guardar {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  background-color: var(--tomato);
+  color: var(--shadow-gray);
+  border: 1px solid var(--tomato);
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+#btn-guardar:hover:not(:disabled) {
+  background-color: var(--surface-muted-hover);
+  border-color: var(--tomato);
+  color: var(--soft-linen);
+}
+
+#btn-guardar:disabled {
+  background-color: var(--shadow-gray);
+  border-color: var(--shadow-gray);
+  color: var(--soft-linen);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-confirmar-pedido {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 0.65rem;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  background-color: var(--tomato);
+  color: var(--shadow-gray);
+  border: 1px solid var(--tomato);
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-confirmar-pedido:hover:not(:disabled) {
+  background-color: var(--surface-muted-hover);
+  border-color: var(--tomato);
+  color: var(--soft-linen);
+}
+
+.btn-confirmar-pedido:disabled {
+  background-color: var(--shadow-gray);
+  border-color: var(--shadow-gray);
+  color: var(--soft-linen);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.fondo-carrusel-personalizado {
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: var(--fondo-imagen) !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+.fondo-carrusel-personalizado .carousel-inner,
+.fondo-carrusel-personalizado .carousel-item {
+  background-color: var(--fondo-imagen) !important;
+  aspect-ratio: 1 / 1;
+}
+
+.fondo-carrusel-personalizado .canvas-prenda,
+.fondo-carrusel-personalizado .carousel-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: none;
+  object-fit: cover;
+  border-radius: 0;
+  box-shadow: none;
+  touch-action: none;
+}
+
+.fondo-carrusel-personalizado .carousel-control-prev,
+.fondo-carrusel-personalizado .carousel-control-next {
+  z-index: 5;
+  opacity: 0.9;
+  min-width: 44px;
+}
+
+.taller-acciones-diseno .btn {
+  min-height: 44px;
+}
+
+.taller-total-box {
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--white-14);
+}
+
+.zona-carrusel h2 {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--black);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+
+.zona-carrusel h2::before {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 28px;
+  background-color: var(--tomato);
+  border-radius: 4px;
+}
+
+.panel-estilo {
+  margin-top: 1.25rem;
+  width: 100%;
+}
+
+.chip-estilo {
+  min-height: 44px;
+  border: 2px solid var(--white);
+  background: var(--white);
+  color: var(--shadow-gray);
+  border-radius: 50rem;
+  padding: 0.4rem 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.chip-estilo:hover {
+  border-color: var(--tomato);
+  color: var(--tomato-ink);
+}
+
+.chip-estilo.activo {
+  background: var(--tomato-fill);
+  border-color: var(--tomato-fill);
+  color: var(--white);
+}
+
+#relieveBordado {
+  accent-color: var(--tomato);
+}
+
+
+/* Superficies y sombras unificadas del taller */
+.contenedor-panel,
+.taller-vacio-card {
+  border: 2px solid var(--shadow-gray);
+  box-shadow: 4px 4px 0 var(--shadow-gray);
+}
+
+@media (min-width: 768px) {
+  .contenedor-panel,
+  .taller-vacio-card {
+    box-shadow: 8px 8px 0 var(--shadow-gray);
+  }
+}
+
+/* Taller 2D: mesa blanca de estudio, estado vacío invitador y cero recorte en 360px */
+.zona-carrusel h2 {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: var(--shadow-gray);
+  display: block;
+  margin: 0;
+}
+
+.zona-carrusel h2::before {
+  display: none;
+}
+
+.taller-vacio-card {
+  background-color: var(--white);
+  color: var(--shadow-gray);
+  padding: 40px 24px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.taller-vacio-card h3 {
+  font-family: var(--font-title);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0;
+  color: var(--shadow-gray);
+}
+
+.taller-vacio-card p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--charcoal-blue);
+  max-width: 46ch;
+  margin: 0;
+}
+
+.contenedor-panel {
+  margin-top: 0;
+  background-color: var(--white);
+  color: var(--shadow-gray);
+  padding: 24px;
+}
+
+.panel-personalizacion > h2 {
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--shadow-gray);
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid var(--soft-linen);
+}
+
+.taller-panel-aviso {
+  display: none;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--charcoal-blue);
+  margin: 0 0 16px;
+}
+
+.panel-personalizacion:has(#opciones-producto.d-none) .taller-panel-aviso {
+  display: block;
+}
+
+.panel-personalizacion:has(#opciones-producto.d-none) #btn-guardar {
+  background-color: var(--soft-linen);
+  border-color: var(--charcoal-blue);
+  color: var(--charcoal-blue);
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.contenedor-panel .form-label {
+  font-family: var(--font-title);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--shadow-gray);
+}
+
+.contenedor-panel .form-control,
+.contenedor-panel .form-select {
+  min-height: 44px;
+  border-radius: 0;
+  border: 2px solid var(--shadow-gray);
+  color: var(--shadow-gray);
+}
+
+.contenedor-panel small {
+  color: var(--charcoal-blue) !important;
+  font-size: 14px;
+}
+
+.contenedor-panel #mensajeEstado:empty {
+  display: none;
+}
+
+.contenedor-panel #mensajeEstado:not(:empty) {
+  display: block;
+  padding: 10px 12px 10px 16px;
+  background-color: var(--soft-linen);
+  color: var(--shadow-gray) !important;
+  border: 2px solid var(--shadow-gray);
+  box-shadow: inset 5px 0 0 var(--glaucous);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.contenedor-panel #mensajeEstado.text-warning:not(:empty) {
+  background-color: var(--tomato-tint-light);
+  box-shadow: inset 5px 0 0 var(--tomato-fill);
+  color: var(--tomato-ink) !important;
+}
+
+.acciones-producto {
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 2px solid var(--soft-linen);
+}
+
+/* Confirmar pedido como acción secundaria oscura de alto contraste (no compite en naranja) */
+.btn-confirmar-pedido {
+  min-height: 48px;
+  margin-top: 12px;
+  padding: 12px 20px;
+  background-color: var(--shadow-gray);
+  color: var(--white);
+  border: 2px solid var(--shadow-gray);
+  box-shadow: none;
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.btn-confirmar-pedido:hover:not(:disabled) {
+  background-color: var(--charcoal-blue);
+  border-color: var(--shadow-gray);
+  color: var(--white);
+}
+
+.btn-confirmar-pedido:disabled,
+#btn-guardar:disabled {
+  background-color: var(--soft-linen);
+  border-color: var(--charcoal-blue);
+  color: var(--charcoal-blue);
+  box-shadow: none;
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.taller-acciones-diseno .btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  background-color: var(--white);
+  color: var(--shadow-gray);
+  border: 2px solid var(--shadow-gray);
+  font-family: var(--font-title);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.taller-acciones-diseno .btn:hover {
+  background-color: var(--shadow-gray);
+  color: var(--white);
+}
+
+.chip-estilo {
+  border: 2px solid var(--shadow-gray);
+  background: var(--soft-linen);
+  color: var(--shadow-gray);
+  font-family: var(--font-title);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.chip-estilo:hover {
+  border-color: var(--tomato-ink);
+  color: var(--tomato-ink);
+}
+
+.chip-estilo.activo {
+  background: var(--shadow-gray);
+  border-color: var(--shadow-gray);
+  color: var(--white);
+}
+
+.taller-total-box {
+  background-color: var(--soft-linen);
+  border: 2px solid var(--shadow-gray);
+  box-shadow: none !important;
+  padding: 12px 16px !important;
+}
+
+.taller-total-etiqueta {
+  color: var(--shadow-gray);
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.taller-total-valor {
+  color: var(--tomato-ink);
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.fondo-carrusel-personalizado {
+  border: 2px solid var(--shadow-gray);
+  box-shadow: 4px 4px 0 var(--shadow-gray);
+}
+
+@media (min-width: 768px) {
+  .fondo-carrusel-personalizado {
+    box-shadow: 8px 8px 0 var(--shadow-gray);
+  }
+}
+
