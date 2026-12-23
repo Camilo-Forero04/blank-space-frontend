@@ -78,11 +78,14 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
 
-    // Actualiza contador de articulos
+    // Actualiza contador de articulos y badge del navbar
+    const totalUnidades = pedido.reduce((acc, item) => acc + Number(item.cantidad || 0), 0);
     if (cantidadProductos) {
-      const totalUnidades = pedido.reduce((acc, item) => acc + Number(item.cantidad), 0);
       cantidadProductos.textContent = totalUnidades + (totalUnidades === 1 ? " Artículo en tu bolsa" : " Artículos en tu bolsa");
     }
+    document.querySelectorAll(".carrito .badge").forEach((badge) => {
+      badge.textContent = totalUnidades > 0 ? String(totalUnidades) : "";
+    });
   }
 
   // Función para eliminar un item del carrito
@@ -332,10 +335,13 @@ document.addEventListener("DOMContentLoaded", function () {
         // Validar todos los detalles (cantidades, variantes, stock y diseños) antes de crear el pedido
         const detallesPreparados = await validarYPrepararDetalles(pedido);
 
-        // Crear el pedido
+        // Crear el pedido y todos sus detalles en una sola transacción atómica
         const pedidoCreado = await pedir("/api/pedidos", {
           metodo: "POST",
-          cuerpo: { envio }
+          cuerpo: {
+            envio,
+            items: detallesPreparados
+          }
         });
 
         const pedidoId = pedidoCreado?.id;
@@ -343,20 +349,8 @@ document.addEventListener("DOMContentLoaded", function () {
           throw new Error("El servidor no devolvió un id de pedido válido.");
         }
 
-        // Crear los detalles del pedido
-        for (const detalle of detallesPreparados) {
-          await pedir("/api/detalle_pedidos", {
-            metodo: "POST",
-            cuerpo: {
-              cantidad: detalle.cantidad,
-              disenioId: detalle.disenioId,
-              productoVarianteId: detalle.productoVarianteId,
-              pedidoId: Number(pedidoId)
-            }
-          });
-        }
-
         localStorage.removeItem(CLAVE_STORAGE_CARRITO);
+        localStorage.removeItem("miLista");
         renderizarCarrito();
         avisar(`¡Pedido #${pedidoId} creado con éxito!`, "exito");
 
