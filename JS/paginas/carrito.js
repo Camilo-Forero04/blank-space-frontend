@@ -23,6 +23,15 @@ document.addEventListener("DOMContentLoaded", function () {
   const inputTelefono = document.getElementById("envio-telefono");
   const inputBarrio = document.getElementById("envio-barrio");
   const inputDireccion = document.getElementById("envio-direccion");
+  const modalConfirmadoEl = document.getElementById("modalPedidoConfirmado");
+
+  const CANTIDAD_MIN = 1;
+  const CANTIDAD_MAX = 100;
+  const inputsEnvio = [inputCiudad, inputTelefono, inputBarrio, inputDireccion].filter(Boolean);
+
+  inputsEnvio.forEach((input) => {
+    input.addEventListener("input", () => input.classList.remove("is-invalid"));
+  });
 
   let enviandoPedido = false;
 
@@ -148,17 +157,41 @@ document.addEventListener("DOMContentLoaded", function () {
     actualizarResumenPedido(pedido);
   }
 
+  function marcarInvalido(input, mensaje) {
+    if (input) {
+      input.classList.add("is-invalid");
+      input.focus();
+    }
+    avisar(mensaje, "error");
+    return null;
+  }
+
   function obtenerDatosEnvio() {
+    inputsEnvio.forEach((input) => input.classList.remove("is-invalid"));
+
     const ciudad = inputCiudad ? inputCiudad.value.trim() : "";
     const telefono = inputTelefono ? inputTelefono.value.trim() : "";
     const barrio = inputBarrio ? inputBarrio.value.trim() : "";
     const direccion = inputDireccion ? inputDireccion.value.trim() : "";
 
-    if (!ciudad || !telefono || !barrio || !direccion) {
-      avisar("Completa toda la información antes de finalizar el pedido.", "error");
-      return null;
+    if (ciudad.length < 2 || ciudad.length > 100) {
+      return marcarInvalido(inputCiudad, "Ingresa una ciudad válida (mínimo 2 caracteres).");
     }
-    return { ciudad, telefono, barrio, direccion };
+
+    const telefonoLimpio = telefono.replace(/[\s\-()]/g, "");
+    if (!/^\+?\d{7,15}$/.test(telefonoLimpio)) {
+      return marcarInvalido(inputTelefono, "Ingresa un teléfono válido (entre 7 y 15 dígitos).");
+    }
+
+    if (barrio.length < 2 || barrio.length > 100) {
+      return marcarInvalido(inputBarrio, "Ingresa un barrio válido (mínimo 2 caracteres).");
+    }
+
+    if (direccion.length < 5 || direccion.length > 200) {
+      return marcarInvalido(inputDireccion, "Ingresa una dirección completa (mínimo 5 caracteres).");
+    }
+
+    return { ciudad, telefono: telefonoLimpio, barrio, direccion };
   }
 
   function redirigirALogin() {
@@ -170,43 +203,123 @@ document.addEventListener("DOMContentLoaded", function () {
     return String(valor || "").trim().toLowerCase();
   }
 
-  // Busca el id de ProductoVariante según producto (item.id), talla y color
-  async function obtenerIdVarianteProducto(item) {
-    const idVarianteGuardado = item.productoVarianteId ?? item.idVariante ?? item.varianteId;
-    if (idVarianteGuardado) return Number(idVarianteGuardado);
+  function esEnteroPositivo(valor) {
+    const n = Number(valor);
+    return Number.isInteger(n) && n > 0;
+  }
 
+  // Busca la ProductoVariante real en la API para validar existencia y stock
+  async function obtenerVarianteProducto(item, cacheVariantes) {
     const productoId = Number(item.id);
+    if (!esEnteroPositivo(productoId)) return null;
+
+    if (!cacheVariantes.has(productoId)) {
+      const variantes = await pedir(`/api/productos-variantes/producto/${productoId}`);
+      cacheVariantes.set(productoId, Array.isArray(variantes) ? variantes : []);
+    }
+
+    const listaVariantes = cacheVariantes.get(productoId);
+    const idVarianteGuardado = item.productoVarianteId ?? item.idVariante ?? item.varianteId;
+
+    if (esEnteroPositivo(idVarianteGuardado)) {
+      const porId = listaVariantes.find((v) => Number(v.id) === Number(idVarianteGuardado));
+      if (porId) return porId;
+    }
+
     const tallaItem = normalizarTexto(item.talla);
     const colorItem = normalizarTexto(item.color);
 
-    const variantes = await pedir(`/api/productos-variantes/producto/${productoId}`);
-    const listaVariantes = Array.isArray(variantes) ? variantes : [];
-
-    const coincidencia = listaVariantes.find((v) => {
-      const tallaVar = normalizarTexto(v.tallaNombre);
-      const colorVar = normalizarTexto(v.colorNombre);
-      const coincideTalla = !tallaItem || tallaVar === tallaItem;
-      const coincideColor = !colorItem || colorVar === colorItem;
-      return coincideTalla && coincideColor;
-    });
-
-    return coincidencia ? Number(coincidencia.id) : null;
+    return (
+      listaVariantes.find((v) => {
+        const tallaVar = normalizarTexto(v.tallaNombre);
+        const colorVar = normalizarTexto(v.colorNombre);
+        const coincideTalla = !tallaItem || tallaVar === tallaItem;
+        const coincideColor = !colorItem || colorVar === colorItem;
+        return coincideTalla && coincideColor;
+      }) || null
+    );
   }
 
-  //Finalizar pedido (verifica sesión, crea pedido y crea detalles)
+  // Valida todos los detalles antes de crear el pedido para no dejar pedidos vacíos
+  async function validarYPrepararDetalles(pedido) {
+    const detalles = [];
+    const cacheVariantes = new Map();
+    const cantidadPorVariante = new Map();
 
+    for (const item of pedido) {
+      const nombreItem = item.nombre || "Producto";
+      const cantidad = Number(item.cantidad);
+
+      if (!Number.isInteger(cantidad) || cantidad < CANTIDAD_MIN || cantidad > CANTIDAD_MAX) {
+        throw new Error(
+          `La cantidad de "${nombreItem}" debe ser un número entero entre ${CANTIDAD_MIN} y ${CANTIDAD_MAX}.`,
+        );
+      }
+
+      const variante = await obtenerVarianteProducto(item, cacheVariantes);
+      if (!variante || !esEnteroPositivo(variante.id)) {
+        throw new Error(
+          `No se encontró una variante válida para "${nombreItem}" (${item.talla || "sin talla"} / ${item.color || "sin color"}).`,
+        );
+      }
+
+      const varianteId = Number(variante.id);
+      const acumulado = (cantidadPorVariante.get(varianteId) || 0) + cantidad;
+      cantidadPorVariante.set(varianteId, acumulado);
+
+      if (typeof variante.stock === "number") {
+        if (variante.stock <= 0) {
+          throw new Error(`"${nombreItem}" (${item.talla || ""} ${item.color || ""}) ya no tiene stock disponible.`);
+        }
+        if (acumulado > variante.stock) {
+          throw new Error(
+            `Solo hay ${variante.stock} ${variante.stock === 1 ? "unidad disponible" : "unidades disponibles"} de "${nombreItem}" (${item.talla || ""} ${item.color || ""}).`,
+          );
+        }
+      }
+
+      const rawDisenioId = item.disenioId ?? item.disenoId;
+      let disenioId = null;
+      if (rawDisenioId !== null && rawDisenioId !== undefined && rawDisenioId !== "") {
+        if (!esEnteroPositivo(rawDisenioId)) {
+          throw new Error(`El diseño asociado a "${nombreItem}" no es válido. Vuelve a guardarlo desde el taller.`);
+        }
+        disenioId = Number(rawDisenioId);
+      }
+
+      detalles.push({
+        cantidad,
+        disenioId,
+        productoVarianteId: varianteId,
+      });
+    }
+
+    return detalles;
+  }
+
+  function extraerMensajeError(error) {
+    if (error instanceof ErrorApi && error.campos && typeof error.campos === "object") {
+      const mensajesCampos = Object.values(error.campos).filter(Boolean);
+      if (mensajesCampos.length > 0) {
+        return mensajesCampos.join(" ");
+      }
+    }
+    return error?.message || "No se pudo completar el pedido.";
+  }
+
+  // Finalizar pedido (valida detalles y sesión, crea pedido y crea detalles)
   if (botonFinalizarPedido) {
     botonFinalizarPedido.addEventListener("click", async function () {
       const pedido = obtenerPedidoGuardado();
       if (pedido.length === 0) {
-        avisar("Tu carrito está vacío.", "error")
+        avisar("Tu carrito está vacío.", "error");
         return;
       }
 
       const envio = obtenerDatosEnvio();
       if (!envio) return;
 
-      //Verificar sesión 
+      // Verificar sesión
       if (!leerToken()) {
         redirigirALogin();
         return;
@@ -216,31 +329,28 @@ document.addEventListener("DOMContentLoaded", function () {
       actualizarResumenPedido(pedido);
 
       try {
-        //Crear el pedido
+        // Validar todos los detalles (cantidades, variantes, stock y diseños) antes de crear el pedido
+        const detallesPreparados = await validarYPrepararDetalles(pedido);
+
+        // Crear el pedido
         const pedidoCreado = await pedir("/api/pedidos", {
           metodo: "POST",
           cuerpo: { envio }
         });
 
         const pedidoId = pedidoCreado?.id;
-        if (!pedidoId) {
-          throw new Error("El servidor no devolvió el id del pedido.")
+        if (!esEnteroPositivo(pedidoId)) {
+          throw new Error("El servidor no devolvió un id de pedido válido.");
         }
 
-        //Crear los detalles del pedido
-        for (const item of pedido) {
-          const productoVarianteId = await obtenerIdVarianteProducto(item);
-          if (!productoVarianteId) {
-            throw new Error(`No se encontró variante para "${item.nombre}" (${item.talla || ""} ${item.color || ""}).`)
-          }
-
-          const disenioId = item.disenioId ?? item.disenoId;
+        // Crear los detalles del pedido
+        for (const detalle of detallesPreparados) {
           await pedir("/api/detalle_pedidos", {
             metodo: "POST",
             cuerpo: {
-              cantidad: Number(item.cantidad),
-              disenioId: disenioId ? Number(disenioId) : null,
-              productoVarianteId: Number(productoVarianteId),
+              cantidad: detalle.cantidad,
+              disenioId: detalle.disenioId,
+              productoVarianteId: detalle.productoVarianteId,
               pedidoId: Number(pedidoId)
             }
           });
@@ -249,13 +359,17 @@ document.addEventListener("DOMContentLoaded", function () {
         localStorage.removeItem(CLAVE_STORAGE_CARRITO);
         renderizarCarrito();
         avisar(`¡Pedido #${pedidoId} creado con éxito!`, "exito");
+
+        if (modalConfirmadoEl && typeof bootstrap !== "undefined") {
+          bootstrap.Modal.getOrCreateInstance(modalConfirmadoEl).show();
+        }
       } catch (error) {
         console.error("Error al crear el pedido:", error);
         if (error instanceof ErrorApi && (error.status === 401 || error.status === 403)) {
           redirigirALogin();
           return;
         }
-        avisar(error.message || "No se pudo completar el pedido.", "error");
+        avisar(extraerMensajeError(error), "error");
       } finally {
         enviandoPedido = false;
         actualizarResumenPedido(obtenerPedidoGuardado());

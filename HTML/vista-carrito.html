@@ -164,6 +164,7 @@
                 <label for="envio-ciudad" class="form-label mb-1">Ciudad</label>
                 <input type="text" id="envio-ciudad" name="ciudad"
                   class="form-control" placeholder="Ej. Bogotá"
+                  minlength="2" maxlength="100" autocomplete="address-level2"
                   required />
               </div>
 
@@ -171,6 +172,7 @@
                 <label for="envio-telefono" class="form-label mb-1">Teléfono</label>
                 <input type="tel" id="envio-telefono" name="telefono"
                   class="form-control" placeholder="Ej. 3001234567"
+                  inputmode="tel" minlength="7" maxlength="15" autocomplete="tel"
                   required />
               </div>
 
@@ -178,6 +180,7 @@
                 <label for="envio-barrio" class="form-label mb-1">Barrio</label>
                 <input type="text" id="envio-barrio" name="barrio"
                   class="form-control" placeholder="Ej. San Mateo"
+                  minlength="2" maxlength="100"
                   required />
               </div>
 
@@ -185,13 +188,13 @@
                 <label for="envio-direccion" class="form-label mb-1">Dirección</label>
                 <input type="text" id="envio-direccion" name="direccion"
                   class="form-control" placeholder="Calle, carrera y número"
+                  minlength="5" maxlength="200" autocomplete="street-address"
                   required />
               </div>
             </div>
           </div>
 
-          <button type="button" id="btn-finalizar-pedido" class="btn btn-pedido w-100 justify-content-center" disabled
-            data-bs-toggle="modal" data-bs-target="#modalPedidoConfirmado">
+          <button type="button" id="btn-finalizar-pedido" class="btn btn-pedido w-100 justify-content-center" disabled>
             <span>Finalizar pedido</span>
             <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </button>
