@@ -1,10 +1,13 @@
 import { pedir } from "../api.js";
+import { API_URL } from "../config.js";
+import { avisar } from "../ui.js";
 
 const IMAGEN_GENERICA =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23dee2e6'/%3E%3Cpath d='M30 68l14-18 10 12 8-10 14 16H30z' fill='%23adb5bd'/%3E%3Ccircle cx='38' cy='38' r='6' fill='%23adb5bd'/%3E%3C/svg%3E";
 
 function resolverRutaImagen(imagen, prefijo = "../") {
   if (!imagen) return IMAGEN_GENERICA;
+  if (imagen.startsWith("/api/")) return `${API_URL}${imagen}`;
   if (imagen.startsWith("data:") || imagen.startsWith("http")) return imagen;
   const limpia = imagen.startsWith("/") ? imagen.slice(1) : imagen;
   return `${prefijo}${limpia}`;
@@ -355,7 +358,7 @@ document.addEventListener("DOMContentLoaded", async function () {
   if (botonIrTaller3D) {
     botonIrTaller3D.addEventListener("click", function () {
       if (lista.length === 0) {
-        alert("Tu lista está vacía.");
+        avisar("Tu lista está vacía. Agrega al menos una prenda antes de ir al Taller 2D.", "info");
         return;
       }
       window.location.href = "./taller.html";
@@ -391,7 +394,7 @@ function renderizarCatalogo(lista) {
     div.innerHTML = `
       <article class="producto" data-id="${producto.id}">
         <div class="producto-img">
-          <img src="${rutaImg}" alt="${producto.nombre}" />
+          <img src="${rutaImg}" alt="${producto.nombre}" width="600" height="440" loading="lazy" decoding="async" />
         </div>
         <div class="producto-info">
           <h3 class="producto-nombre">${producto.nombre}</h3>
@@ -399,7 +402,7 @@ function renderizarCatalogo(lista) {
           <div class="producto-colores">${htmlColores}</div>
           <div class="producto-tallas">${htmlTallas}</div>
           <button type="button" class="btn-agregar" data-id="${producto.id}">
-            <i class="bi bi-plus-lg"></i> Agregar a la lista
+            <i class="bi bi-plus-lg" aria-hidden="true"></i> Agregar a la lista
           </button>
         </div>
       </article>

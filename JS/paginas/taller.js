@@ -606,8 +606,16 @@ function activarGestos(canvas, p) {
       actualizarCursor(canvas, p, puntoEvento(canvas, e));
     }
   }
+  function limpiarGestos() {
+    punteros.clear();
+    modo = null;
+    canvas.style.cursor = p.diseno ? "pointer" : "default";
+  }
+
   canvas.addEventListener("pointerup", soltar);
   canvas.addEventListener("pointercancel", soltar);
+  canvas.addEventListener("lostpointercapture", limpiarGestos);
+  window.addEventListener("blur", limpiarGestos);
 
   canvas.addEventListener("wheel", function (e) {
     if (!p.diseno) return;
