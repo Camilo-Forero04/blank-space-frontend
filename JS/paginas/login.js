@@ -1,25 +1,81 @@
 import { pedir, ErrorApi } from '../api.js';
 import { guardarToken } from '../sesion.js';
-import { conCarga } from '../ui.js';
+import { conCarga, avisar, guardarAvisoPendiente } from '../ui.js';
 
 
-// 1. LÓGICA DE GIRO (CORTINA ROJA)
+// 0. HELPERS DE ALERTAS INLINE EN FORMULARIOS
 
+const alertaLogin = document.getElementById('alertaLogin');
+const alertaRegistro = document.getElementById('alertaRegistro');
+
+const ICONOS_ALERTA_INLINE = {
+    error: 'bi-exclamation-triangle-fill',
+    exito: 'bi-check-circle-fill',
+    aviso: 'bi-exclamation-circle-fill',
+    info: 'bi-info-circle-fill'
+};
+
+function normalizarTipoInline(tipo) {
+    if (tipo === 'danger' || tipo === 'error') return 'error';
+    if (tipo === 'success' || tipo === 'exito') return 'exito';
+    if (tipo === 'warning' || tipo === 'aviso') return 'aviso';
+    return 'info';
+}
+
+function mostrarAlertaInline(elemento, tipo, texto) {
+    if (!elemento) return;
+    const clase = normalizarTipoInline(tipo);
+    elemento.className = `alerta-inline alerta-inline--${clase} mb-3`;
+    elemento.setAttribute('role', clase === 'error' || clase === 'aviso' ? 'alert' : 'status');
+
+    const icono = document.createElement('i');
+    icono.className = `bi ${ICONOS_ALERTA_INLINE[clase]} alerta-inline-icono`;
+    icono.setAttribute('aria-hidden', 'true');
+
+    const span = document.createElement('span');
+    span.className = 'alerta-inline-texto';
+    span.textContent = String(texto || '');
+
+    elemento.replaceChildren(icono, span);
+}
+
+function ocultarAlertaInline(elemento) {
+    if (!elemento) return;
+    elemento.className = 'alerta-inline d-none mb-3';
+    elemento.replaceChildren();
+}
+
+
+// 1. LÓGICA DE GIRO (CORTINA DESKTOP + PESTAÑAS MÓVIL + INERT ACCESIBLE)
+
+const bookContainer = document.querySelector('.book-container');
 const movingPage = document.getElementById('movingPage');
+const panelLogin = document.getElementById('panelLogin');
+const panelRegistro = document.getElementById('panelRegistro');
 const btnGoToRegister = document.getElementById('btnGoToRegister');
 const btnGoToLogin = document.getElementById('btnGoToLogin');
+const tabLoginMovil = document.getElementById('tabLoginMovil');
+const tabRegistroMovil = document.getElementById('tabRegistroMovil');
 
-if (btnGoToRegister && movingPage) {
-    btnGoToRegister.addEventListener('click', () => {
-        movingPage.classList.add('flipped');
-    });
+function establecerModoRegistro(esRegistro) {
+    movingPage?.classList.toggle('flipped', esRegistro);
+    bookContainer?.classList.toggle('modo-registro', esRegistro);
+    tabLoginMovil?.classList.toggle('activo', !esRegistro);
+    tabLoginMovil?.setAttribute('aria-selected', String(!esRegistro));
+    tabRegistroMovil?.classList.toggle('activo', esRegistro);
+    tabRegistroMovil?.setAttribute('aria-selected', String(esRegistro));
+    if (panelLogin) panelLogin.inert = esRegistro;
+    if (panelRegistro) panelRegistro.inert = !esRegistro;
+    ocultarAlertaInline(alertaLogin);
+    ocultarAlertaInline(alertaRegistro);
 }
 
-if (btnGoToLogin && movingPage) {
-    btnGoToLogin.addEventListener('click', () => {
-        movingPage.classList.remove('flipped');
-    });
-}
+establecerModoRegistro(false);
+
+btnGoToRegister?.addEventListener('click', () => establecerModoRegistro(true));
+btnGoToLogin?.addEventListener('click', () => establecerModoRegistro(false));
+tabLoginMovil?.addEventListener('click', () => establecerModoRegistro(false));
+tabRegistroMovil?.addEventListener('click', () => establecerModoRegistro(true));
 
 
 // 2. validacion visual todo momento
@@ -59,8 +115,11 @@ function alIniciarSesionCorrectamente() {
 const registroForm = document.getElementById('registroForm');
 
 if (registroForm) {
+    registroForm.addEventListener('input', () => ocultarAlertaInline(alertaRegistro));
+
     registroForm.addEventListener('submit', async (e) => {
         e.preventDefault();
+        ocultarAlertaInline(alertaRegistro);
 
         const nombreCompleto = document.getElementById('nombreRegistro').value.trim();
         const correo = document.getElementById('emailRegistro').value.trim();
@@ -86,20 +145,22 @@ if (registroForm) {
 
                 if (token) {
                     guardarToken(token);
-                    alert(`¡Cuenta creada con éxito, ${nombreCompleto}!`);
+                    guardarAvisoPendiente(`¡Cuenta creada con éxito, ${nombreCompleto}!`, 'exito');
                     alIniciarSesionCorrectamente();
                 } else {
-                    alert(`¡Cuenta creada con éxito, ${nombreCompleto}! Ahora inicia sesión.`);
                     registroForm.reset();
-                    if (movingPage) movingPage.classList.remove('flipped');
+                    establecerModoRegistro(false);
+                    avisar(`¡Cuenta creada con éxito, ${nombreCompleto}! Ahora inicia sesión.`, 'exito');
                 }
             });
         } catch (error) {
-            if (error instanceof ErrorApi) {
-                alert(`❌ ${error.message}`);
-            } else {
-                alert('❌ Ocurrió un error inesperado al registrarte.');
-            }
+            mostrarAlertaInline(
+                alertaRegistro,
+                'error',
+                error instanceof ErrorApi
+                    ? error.message
+                    : 'Ocurrió un error inesperado al registrarte.'
+            );
         }
     });
 }
@@ -110,8 +171,11 @@ if (registroForm) {
 const loginForm = document.getElementById('loginForm');
 
 if (loginForm) {
+    loginForm.addEventListener('input', () => ocultarAlertaInline(alertaLogin));
+
     loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
+        ocultarAlertaInline(alertaLogin);
 
         const correo = document.getElementById('emailLogin').value.trim();
         const contrasena = document.getElementById('contrasenaLogin').value.trim();
@@ -127,15 +191,17 @@ if (loginForm) {
 
                 //  aqui se Guarda el TokenResponse (datos.token)
                 guardarToken(datos.token);
-                alert('¡Bienvenido de nuevo!');
+                guardarAvisoPendiente('¡Bienvenido de nuevo!', 'exito');
                 alIniciarSesionCorrectamente();
             });
         } catch (error) {
-            if (error instanceof ErrorApi) {
-                alert(`❌ ${error.message}`);
-            } else {
-                alert('❌ Correo o contraseña incorrectos.');
-            }
+            mostrarAlertaInline(
+                alertaLogin,
+                'error',
+                error instanceof ErrorApi
+                    ? error.message
+                    : 'Correo o contraseña incorrectos.'
+            );
         }
     });
 }
@@ -164,10 +230,10 @@ if (registroForm) {
         botonMostrar.addEventListener('click', () => {
             if (contrasena.type === 'password') {
                 contrasena.type = 'text';
-                icono.classList.replace('fa-eye', 'fa-eye-slash');
+                icono?.classList.replace('bi-eye', 'bi-eye-slash');
             } else {
                 contrasena.type = 'password';
-                icono.classList.replace('fa-eye-slash', 'fa-eye');
+                icono?.classList.replace('bi-eye-slash', 'bi-eye');
             }
         });
     }
@@ -181,10 +247,10 @@ if (contrasenaLogin && botonMostrarLogin) {
     botonMostrarLogin.addEventListener('click', () => {
         if (contrasenaLogin.type === 'password') {
             contrasenaLogin.type = 'text';
-            if (iconoLogin) iconoLogin.classList.replace('fa-eye', 'fa-eye-slash');
+            iconoLogin?.classList.replace('bi-eye', 'bi-eye-slash');
         } else {
             contrasenaLogin.type = 'password';
-            if (iconoLogin) iconoLogin.classList.replace('fa-eye-slash', 'fa-eye');
+            iconoLogin?.classList.replace('bi-eye-slash', 'bi-eye');
         }
     });
 }
@@ -206,15 +272,11 @@ const btnVolverPaso1 = document.getElementById('btnVolverPaso1');
 let correoEnRecuperacion = '';
 
 function mostrarAlertaRecuperar(tipo, texto) {
-    if (!alertaRecuperar) return;
-    alertaRecuperar.className = `alert alert-${tipo} small py-2`;
-    alertaRecuperar.textContent = texto;
+    mostrarAlertaInline(alertaRecuperar, tipo, texto);
 }
 
 function ocultarAlertaRecuperar() {
-    if (!alertaRecuperar) return;
-    alertaRecuperar.className = 'alert d-none small py-2';
-    alertaRecuperar.textContent = '';
+    ocultarAlertaInline(alertaRecuperar);
 }
 
 function irAPaso1() {
@@ -268,10 +330,10 @@ if (nuevaContrasenaInput && mostrarNuevaContrasenaBtn) {
     mostrarNuevaContrasenaBtn.addEventListener('click', () => {
         if (nuevaContrasenaInput.type === 'password') {
             nuevaContrasenaInput.type = 'text';
-            if (icono) icono.classList.replace('fa-eye', 'fa-eye-slash');
+            icono?.classList.replace('bi-eye', 'bi-eye-slash');
         } else {
             nuevaContrasenaInput.type = 'password';
-            if (icono) icono.classList.replace('fa-eye-slash', 'fa-eye');
+            icono?.classList.replace('bi-eye-slash', 'bi-eye');
         }
     });
 }
@@ -338,7 +400,7 @@ if (formRestablecerContrasena) {
 
                 const emailLogin = document.getElementById('emailLogin');
                 if (emailLogin) emailLogin.value = correoEnRecuperacion;
-                alert('✅ ¡Contraseña actualizada! Ya puedes iniciar sesión.');
+                avisar('¡Contraseña actualizada! Ya puedes iniciar sesión.', 'exito');
                 contrasenaLogin?.focus();
             });
         } catch (error) {
