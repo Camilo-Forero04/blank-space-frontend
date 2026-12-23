@@ -706,6 +706,24 @@ function actualizarPrecioProducto(p) {
     " (" + formatearPrecio(base) + " + " + formatearPrecio(recargo) + " de " + tipo + ")";
 }
 
+function categoriaIdParaEstilo(estilo) {
+  const objetivo = sinTildes(estilo);
+  const encontrada = categoriasDiseno.find(function (c) {
+    return sinTildes(nombreCategoriaDiseno(c)).includes(objetivo);
+  });
+  return encontrada ? Number(idCategoriaDiseno(encontrada)) : null;
+}
+
+function estiloParaCategoriaId(catId) {
+  const encontrada = categoriasDiseno.find(function (c) {
+    return Number(idCategoriaDiseno(c)) === Number(catId);
+  });
+  if (!encontrada) return "estampado";
+  return sinTildes(nombreCategoriaDiseno(encontrada)).includes("bordado")
+    ? "bordado"
+    : "estampado";
+}
+
 function cambiarEstilo(estilo) {
   const p = productosTaller[indiceActual];
   if (!p) return;
@@ -716,6 +734,11 @@ function cambiarEstilo(estilo) {
   }
 
   p.diseno.estilo = estilo;
+  const catId = categoriaIdParaEstilo(estilo);
+  if (catId != null) {
+    p.diseno.categoriaId = catId;
+    if (selectCategoriaDiseno) selectCategoriaDiseno.value = String(catId);
+  }
   actualizarBotonBordado(p);
   actualizarPrecioProducto(p);
   actualizarTotal();
@@ -859,7 +882,10 @@ archivoLogo.addEventListener("change", function () {
   lector.onload = function () {
     const img = new Image();
     img.onload = function () {
-      const primeraCategoria = categoriasDiseno.length ? idCategoriaDiseno(categoriasDiseno[0]) : null;
+      const primeraCategoria = categoriasDiseno.length ? Number(idCategoriaDiseno(categoriasDiseno[0])) : null;
+      const categoriaInicial = selectCategoriaDiseno && selectCategoriaDiseno.value
+        ? Number(selectCategoriaDiseno.value)
+        : primeraCategoria;
 
       p.diseno = Object.assign(
         {
@@ -869,10 +895,8 @@ archivoLogo.addEventListener("change", function () {
           imagenUrl: null,                  // URL publica 
           disenoId: null,                   // id real en la BD (se llena al guardar)
           firma: null,                      // para saber si cambio desde el último guardado
-          categoriaId: selectCategoriaDiseno && selectCategoriaDiseno.value
-            ? Number(selectCategoriaDiseno.value)
-            : primeraCategoria,
-          estilo: "estampado",
+          categoriaId: categoriaInicial,
+          estilo: estiloParaCategoriaId(categoriaInicial),
           imgBordado: crearBordado(img)
         },
         DISENO_INICIAL
@@ -895,7 +919,13 @@ if (selectCategoriaDiseno) {
   selectCategoriaDiseno.addEventListener("change", function () {
     const p = productosTaller[indiceActual];
     if (!p || !p.diseno) return;
-    p.diseno.categoriaId = Number(selectCategoriaDiseno.value);
+    const catId = Number(selectCategoriaDiseno.value);
+    p.diseno.categoriaId = catId;
+    p.diseno.estilo = estiloParaCategoriaId(catId);
+    actualizarBotonBordado(p);
+    actualizarPrecioProducto(p);
+    actualizarTotal();
+    dibujar(p);
   });
 }
 
