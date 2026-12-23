@@ -1,193 +1,358 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar sesión | Blank Space</title>
+    <link rel="icon" type="image/svg+xml" href="../IMG/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../CSS/tokens.css" />
+    <link rel="stylesheet" href="../CSS/base.css" />
+    <link rel="stylesheet" href="../CSS/componentes.css" />
+    <link rel="stylesheet" href="../CSS/paginas/login.css" />
+  </head>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login </title>
-    <link rel="icon" type="image/svg+xml" href="../IMG/favicon.svg">
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="../CSS/styleLogin.css">
-    <link rel="stylesheet" href="../CSS/estilos.css">
-</head>
+  <body class="login-page">
+    <a href="#contenido-principal" class="skip-link">Saltar al formulario</a>
 
-<body class="bg-light d-flex align-items-center justify-content-center vh-100">
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-bs sticky-top w-100" aria-label="Navegación principal">
+      <div class="container d-flex justify-content-between align-items-center">
+        <a class="navbar-brand d-flex align-items-center" href="../index.html">
+          <span class="logo">BS</span>
+          <span class="marca">BLANK SPACE</span>
+        </a>
 
-    <div class="book-container shadow-lg rounded" id="book">
-        
-        <!-- Formulario de Login -->
-        <div class="page-base login-form p-5 d-flex flex-column justify-content-center">
-            <h2 class="fw-bold mb-4 text-center">LogIn</h2>
-            <form id="loginForm">
-                <div class="mb-3">
-                    <input type="email" id="emailLogin" class="form-control form-control-lg" placeholder="Email" required>
-                </div>
-                <div class="position-relative">
-                    <input type="password" id="contrasenaLogin" class="form-control password-input"
-                        placeholder="Contraseña" required>
-
-                    <button type="button" id="mostrarContrasenaLogin"
-                        style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); z-index: 10; border: none; background: transparent; color: black;">
-                        <i class="fa-solid fa-eye"></i>
-                    </button>
-                </div>
-
-                <div class="d-flex justify-content-between align-items-center mb-4 small">
-                    <label class="form-check-label"><input type="checkbox" class="form-check-input me-2">Recordarme</label>
-                    <a href="#" id="linkOlvideContrasena" class="text-decoration-none text-muted align-content"
-                        data-bs-toggle="modal" data-bs-target="#modalRecuperar">Olvidaste la contraseña?</a>
-                </div>
-                <button type="submit" class="btn btn-danger btn-lg w-100 fw-bold rounded-pill">INGRESAR</button>
-            </form>
+        <div class="d-flex align-items-center ms-auto gap-2 d-lg-none">
+          <a href="vista-carrito.html" class="carrito text-decoration-none" aria-label="Ver carrito">
+            <i class="bi bi-cart3 fs-5" aria-hidden="true"></i><span class="badge"></span>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+            aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+            <i class="bi bi-list text-white fs-3" aria-hidden="true"></i>
+          </button>
         </div>
 
-        <!-- Formulario de Registro -->
-        <div class="page-base register-form p-5 d-flex flex-column justify-content-center bg-white">
-            <h2 class="fw-bold mb-4 text-center">Crea tu Cuenta</h2>
-            <form id="registroForm">
-                <div class="mb-3">
-                    <input type="text" id="nombreRegistro" class="form-control" placeholder="Nombre completo" required>
-                </div>
-                <div class="mb-3">
-                    <input type="email" id="emailRegistro" class="form-control" placeholder="Correo electrónico" required>
-                </div>
-                <div class="mb-3">
-                    <div class="position-relative">
-                        <input type="password" id="contrasena" class="form-control password-input"
-                            placeholder="Contraseña" required>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+            <li class="nav-item"><a class="nav-link" href="taller.html">Taller 2D</a></li>
+            <li class="nav-item"><a class="nav-link" href="sobre-nosotros.html">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+          </ul>
 
-                        <button type="button" id="mostrarContrasena"
-                            style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); z-index: 10; border: none; background: transparent; color: black;">
-                            <i class="fa-solid fa-eye"></i>
-                        </button>
-                    </div>
+          <div class="navbar-acciones">
+            <a href="login.html" class="btn-nav-login" data-ver="sin-sesion" aria-current="page">Iniciar sesión</a>
 
-                    <ul class="requisitos mt-2">
-                        <li id="longitud">Mínimo 8 caracteres</li>
-                        <li id="mayuscula">Una letra mayúscula</li>
-                        <li id="minuscula">Una letra minúscula</li>
-                        <li id="numero">Un número</li>
-                        <li id="especial">Un carácter especial</li>
-                    </ul>
-                </div>
+            <a href="Admin/admin.html" class="btn-nav-admin d-none" data-ver="ADMIN" hidden>
+              <i class="bi bi-grid-1x2" aria-hidden="true"></i>
+              <span>Panel admin</span>
+            </a>
 
-                <div class="form-check mb-4 small">
-                    <input type="checkbox" class="form-check-input" id="terms" required>
-                    <label class="form-check-label text-muted" for="terms">Acepto los términos y condiciones</label>
-                </div>
-                <button type="submit" class="btn btn-danger w-100 fw-bold rounded-pill">REGISTRO</button>
-            </form>
-        </div>
-
-        <!-- LA CORTINA ROJA MÓVIL  -->
-        <div class="moving-page" id="movingPage">
-
-            <!-- CARA FRONTAL -->
-            <div
-                class="page-side face-front p-5 d-flex flex-column align-items-center justify-content-center text-center text-white">
-
-                <div class="brand-logo mb-4 mt-n2">
-                    <span class="fw-bold text-black"
-                        style="font-size: 3rem; font-family: 'Space Grotesk', sans-serif; letter-spacing: -2px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">BLANK
-                        SPACE</span>
-                </div>
-                <h2 class="fw-bold mb-3">Bienvenido!</h2>
-                <p class="mb-4 opacity-75">Introduce tus datos y regístrate en nuestra plataforma</p>
-                <button type="button" class="btn btn-outline-light btn-lg rounded-pill fw-bold px-4"
-                    id="btnGoToRegister">REGISTRO ➔</button>
+            <div class="navbar-sesion d-none" data-ver="con-sesion" hidden>
+              <span id="quien" class="navbar-quien"></span>
+              <button type="button" id="salir" class="btn-nav-salir">Salir</button>
             </div>
 
-            <!-- CARA TRASERA -->
-            <div
-                class="page-side face-back p-5 d-flex flex-column align-items-center justify-content-center text-center text-white">
+            <a href="vista-carrito.html" class="carrito text-decoration-none d-none d-lg-inline-flex" aria-label="Ver carrito">
+              <i class="bi bi-cart3 fs-5" aria-hidden="true"></i><span class="badge"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
 
-                <div class="brand-logo mb-4 mt-n2">
-                    <span class="fw-bold text-black"
-                        style="font-size: 3rem; font-family: 'Space Grotesk', sans-serif; letter-spacing: -2px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">BLANK
-                        SPACE</span>
-                </div>
-                <h2 class="fw-bold mb-3">Tu espacio te espera</h2>
-                <p class="mb-4 opacity-75">Accede a tu cuenta ingresando tus datos personales</p>
-                <button type="button" class="btn btn-outline-light btn-lg rounded-pill fw-bold px-4" id="btnGoToLogin">⬅
-                    LOG IN</button>
+    <div class="login-stage">
+      <main id="contenido-principal" class="book-container">
+      <!-- Pestañas en móvil (< 992px) -->
+      <div class="login-tabs-movil" role="tablist" aria-label="Acceso de usuario">
+        <button
+          type="button"
+          id="tabLoginMovil"
+          class="login-tab-btn activo"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panelLogin"
+        >
+          Iniciar sesión
+        </button>
+        <button
+          type="button"
+          id="tabRegistroMovil"
+          class="login-tab-btn"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panelRegistro"
+        >
+          Crear cuenta
+        </button>
+      </div>
+
+      <!-- Formulario de Login -->
+      <div id="panelLogin" role="tabpanel" aria-labelledby="tabLoginMovil" class="page-base login-form p-5 d-flex flex-column justify-content-center">
+        <h1 class="fw-bold mb-4 text-center">Iniciar sesión</h1>
+        <form id="loginForm">
+          <div class="mb-3">
+            <label for="emailLogin" class="form-label">Correo electrónico</label>
+            <input
+              type="email"
+              id="emailLogin"
+              class="form-control"
+              placeholder="nombre@correo.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label for="contrasenaLogin" class="form-label">Contraseña</label>
+            <div class="position-relative">
+              <input
+                type="password"
+                id="contrasenaLogin"
+                class="form-control password-input"
+                placeholder="Tu contraseña"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                id="mostrarContrasenaLogin"
+                class="btn-toggle-pass"
+                aria-label="Mostrar u ocultar contraseña"
+              >
+                <i class="bi bi-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4 small">
+            <label class="form-check-label login-recordar-label d-flex align-items-center gap-2">
+              <input type="checkbox" class="form-check-input mt-0" />
+              <span>Recordarme</span>
+            </label>
+            <a
+              href="#"
+              id="linkOlvideContrasena"
+              class="text-decoration-none"
+              data-bs-toggle="modal"
+              data-bs-target="#modalRecuperar"
+            >
+              ¿Olvidaste tu contraseña?
+            </a>
+          </div>
+          <div id="alertaLogin" class="alerta-inline d-none mb-3" role="alert" aria-live="assertive"></div>
+          <button type="submit" class="btn btn-danger btn-lg w-100 fw-bold rounded-pill">
+            Ingresar
+          </button>
+        </form>
+      </div>
+
+      <!-- Formulario de Registro -->
+      <div id="panelRegistro" role="tabpanel" aria-labelledby="tabRegistroMovil" class="page-base register-form p-5 d-flex flex-column justify-content-center bg-white">
+        <h2 class="fw-bold mb-4 text-center">Crea tu cuenta</h2>
+        <form id="registroForm">
+          <div class="mb-3">
+            <label for="nombreRegistro" class="form-label">Nombre completo</label>
+            <input
+              type="text"
+              id="nombreRegistro"
+              class="form-control"
+              placeholder="Tu nombre y apellido"
+              autocomplete="name"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label for="emailRegistro" class="form-label">Correo electrónico</label>
+            <input
+              type="email"
+              id="emailRegistro"
+              class="form-control"
+              placeholder="nombre@correo.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label for="contrasena" class="form-label">Contraseña</label>
+            <div class="position-relative">
+              <input
+                type="password"
+                id="contrasena"
+                class="form-control password-input"
+                placeholder="Mínimo 8 caracteres"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                id="mostrarContrasena"
+                class="btn-toggle-pass"
+                aria-label="Mostrar u ocultar contraseña"
+              >
+                <i class="bi bi-eye" aria-hidden="true"></i>
+              </button>
             </div>
 
+            <ul class="requisitos mt-2">
+              <li id="longitud">Mínimo 8 caracteres</li>
+              <li id="mayuscula">Una letra mayúscula</li>
+              <li id="minuscula">Una letra minúscula</li>
+              <li id="numero">Un número</li>
+              <li id="especial">Un carácter especial</li>
+            </ul>
+          </div>
+
+          <div class="form-check mb-4 d-flex align-items-center gap-2">
+            <input type="checkbox" class="form-check-input mt-0" id="terms" required />
+            <label class="form-check-label" for="terms">
+              Acepto los términos y condiciones
+            </label>
+          </div>
+          <div id="alertaRegistro" class="alerta-inline d-none mb-3" role="alert" aria-live="assertive"></div>
+          <button type="submit" class="btn btn-danger w-100 fw-bold rounded-pill">
+            Crear cuenta
+          </button>
+        </form>
+      </div>
+
+      <!-- LA CORTINA MÓVIL (Desktop >= 992px) -->
+      <div class="moving-page" id="movingPage">
+        <!-- CARA FRONTAL -->
+        <div class="page-side face-front p-5 d-flex flex-column align-items-center justify-content-center text-center text-white">
+          <div class="brand-logo mb-4">
+            <span class="cortina-brand">ESTUDIO BLANK SPACE</span>
+          </div>
+          <h2 class="fw-bold mb-3">Tu mesa de diseño te espera</h2>
+          <p class="mb-4">Crea tu cuenta para guardar tus prendas intervenidas y hacer seguimiento a tus pedidos.</p>
+          <button type="button" class="btn btn-outline-light btn-lg rounded-pill fw-bold px-4" id="btnGoToRegister">
+            Crear cuenta <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+          </button>
         </div>
 
+        <!-- CARA TRASERA -->
+        <div class="page-side face-back p-5 d-flex flex-column align-items-center justify-content-center text-center text-white">
+          <div class="brand-logo mb-4">
+            <span class="cortina-brand">ESTUDIO BLANK SPACE</span>
+          </div>
+          <h2 class="fw-bold mb-3">¿Ya tienes cuenta?</h2>
+          <p class="mb-4">Accede para retomar tus diseños en el Taller 2D y revisar tus pedidos.</p>
+          <button type="button" class="btn btn-outline-light btn-lg rounded-pill fw-bold px-4" id="btnGoToLogin">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i> Iniciar sesión
+          </button>
+        </div>
+      </div>
+    </main>
     </div>
 
     <!-- Modal Recuperar Contraseña -->
     <div class="modal fade" id="modalRecuperar" tabindex="-1" aria-labelledby="modalRecuperarLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 shadow">
-                <div class="modal-header border-0 pb-0">
-                    <h5 class="modal-title fw-bold" id="modalRecuperarLabel">Recuperar contraseña</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-                </div>
-                <div class="modal-body pt-3">
-                    <div id="alertaRecuperar" class="alert d-none small py-2" role="alert"></div>
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header border-0 pb-0">
+            <h2 class="modal-title h5 fw-bold" id="modalRecuperarLabel">Recuperar contraseña</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body pt-3">
+            <div id="alertaRecuperar" class="alerta-inline d-none mb-3" role="alert" aria-live="assertive"></div>
 
-                    <!-- Paso 1: Solicitar código -->
-                    <form id="formSolicitarCodigo">
-                        <p class="text-muted small mb-3">
-                            Ingresa el correo asociado a tu cuenta y te enviaremos un código de 6 dígitos para restablecer tu contraseña.
-                        </p>
-                        <div class="mb-3">
-                            <input type="email" id="correoRecuperar" class="form-control" placeholder="Correo electrónico" required>
-                        </div>
-                        <button type="submit" class="btn btn-danger w-100 fw-bold rounded-pill"
-                            style="background-color: var(--tomato); border-color: var(--tomato);">
-                            ENVIAR CÓDIGO
-                        </button>
-                    </form>
+            <!-- Paso 1: Solicitar código -->
+            <form id="formSolicitarCodigo">
+              <p class="mb-3">
+                Ingresa el correo asociado a tu cuenta y te enviaremos un código de 6 dígitos para restablecer tu contraseña.
+              </p>
+              <div class="mb-3">
+                <label for="correoRecuperar" class="form-label fw-bold">Correo electrónico</label>
+                <input type="email" id="correoRecuperar" class="form-control" placeholder="nombre@correo.com" required />
+              </div>
+              <button type="submit" class="btn btn-danger w-100 fw-bold rounded-pill">
+                Enviar código
+              </button>
+            </form>
 
-                    <!-- Paso 2: Ingresar código y nueva contraseña -->
-                    <form id="formRestablecerContrasena" class="d-none">
-                        <p class="text-muted small mb-3" id="textoCorreoEnviado">
-                            Ingresa el código de 6 dígitos que enviamos a tu correo y elige tu nueva contraseña.
-                        </p>
-                        <div class="mb-3">
-                            <input type="text" id="codigoRecuperar" class="form-control text-center fw-bold"
-                                inputmode="numeric" maxlength="6" pattern="[0-9]{6}"
-                                placeholder="Código de 6 dígitos" autocomplete="one-time-code" required>
-                        </div>
-                        <div class="mb-3">
-                            <div class="position-relative">
-                                <input type="password" id="nuevaContrasenaRecuperar" class="form-control password-input"
-                                    placeholder="Nueva contraseña" required>
-                                <button type="button" id="mostrarNuevaContrasena"
-                                    style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); z-index: 10; border: none; background: transparent; color: black;">
-                                    <i class="fa-solid fa-eye"></i>
-                                </button>
-                            </div>
-                            <ul class="requisitos mt-2" id="requisitosRecuperar">
-                                <li id="recLongitud">Mínimo 8 caracteres</li>
-                                <li id="recMayuscula">Una letra mayúscula</li>
-                                <li id="recMinuscula">Una letra minúscula</li>
-                                <li id="recNumero">Un número</li>
-                                <li id="recEspecial">Un carácter especial</li>
-                            </ul>
-                        </div>
-                        <button type="submit" class="btn btn-danger w-100 fw-bold rounded-pill mb-2"
-                            style="background-color: var(--tomato); border-color: var(--tomato);">
-                            CAMBIAR CONTRASEÑA
-                        </button>
-                        <button type="button" id="btnVolverPaso1" class="btn btn-link btn-sm w-100 text-muted text-decoration-none">
-                            ← Usar otro correo o reenviar código
-                        </button>
-                    </form>
+            <!-- Paso 2: Ingresar código y nueva contraseña -->
+            <form id="formRestablecerContrasena" class="d-none">
+              <p class="mb-3" id="textoCorreoEnviado">
+                Ingresa el código de 6 dígitos que enviamos a tu correo y elige tu nueva contraseña.
+              </p>
+              <div class="mb-3">
+                <label for="codigoRecuperar" class="form-label fw-bold">Código de verificación</label>
+                <input
+                  type="text"
+                  id="codigoRecuperar"
+                  class="form-control text-center fw-bold"
+                  inputmode="numeric"
+                  maxlength="6"
+                  pattern="[0-9]{6}"
+                  placeholder="000000"
+                  autocomplete="one-time-code"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="nuevaContrasenaRecuperar" class="form-label fw-bold">Nueva contraseña</label>
+                <div class="position-relative">
+                  <input
+                    type="password"
+                    id="nuevaContrasenaRecuperar"
+                    class="form-control password-input"
+                    placeholder="Nueva contraseña"
+                    required
+                  />
+                  <button
+                    type="button"
+                    id="mostrarNuevaContrasena"
+                    class="btn-toggle-pass"
+                    aria-label="Mostrar u ocultar nueva contraseña"
+                  >
+                    <i class="bi bi-eye" aria-hidden="true"></i>
+                  </button>
                 </div>
-            </div>
+                <ul class="requisitos mt-2" id="requisitosRecuperar">
+                  <li id="recLongitud">Mínimo 8 caracteres</li>
+                  <li id="recMayuscula">Una letra mayúscula</li>
+                  <li id="recMinuscula">Una letra minúscula</li>
+                  <li id="recNumero">Un número</li>
+                  <li id="recEspecial">Un carácter especial</li>
+                </ul>
+              </div>
+              <button type="submit" class="btn btn-danger w-100 fw-bold rounded-pill mb-2">
+                Cambiar contraseña
+              </button>
+              <button type="button" id="btnVolverPaso1" class="btn btn-link btn-sm w-100 text-decoration-none">
+                ← Usar otro correo o reenviar código
+              </button>
+            </form>
+          </div>
         </div>
+      </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script type="module">
+      import { prepararEncabezado } from '../JS/ui.js';
+      prepararEncabezado();
+    </script>
     <script type="module" src="../JS/paginas/login.js"></script>
-</body>
-
+  </body>
 </html>
