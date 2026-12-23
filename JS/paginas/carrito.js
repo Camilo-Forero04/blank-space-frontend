@@ -351,6 +351,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
         localStorage.removeItem(CLAVE_STORAGE_CARRITO);
         localStorage.removeItem("miLista");
+        inputsEnvio.forEach((input) => {
+          input.value = "";
+          input.classList.remove("is-invalid");
+        });
         renderizarCarrito();
         avisar(`¡Pedido #${pedidoId} creado con éxito!`, "exito");
 
@@ -371,5 +375,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  window.addEventListener("pageshow", renderizarCarrito);
   renderizarCarrito();
 });
