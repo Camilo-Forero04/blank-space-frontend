@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Pedidos | Blank Space</title>
+    <link rel="icon" type="image/svg+xml" href="../IMG/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../CSS/tokens.css" />
+    <link rel="stylesheet" href="../CSS/base.css" />
+    <link rel="stylesheet" href="../CSS/componentes.css" />
+    <link rel="stylesheet" href="../CSS/paginas/admin.css" />
+</head>
+
+<body id="inicio" class="d-flex flex-column min-vh-100">
+    <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+    <nav class="navbar navbar-expand-lg navbar-bs sticky-top" aria-label="Navegación principal">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand d-flex align-items-center" href="../index.html">
+                <span class="logo">BS</span>
+                <span class="marca">BLANK SPACE</span>
+            </a>
+
+            <div class="d-flex align-items-center ms-auto gap-2 d-lg-none">
+                <a href="vista-carrito.html" class="carrito text-decoration-none" aria-label="Ver carrito">
+                    <i class="bi bi-cart3 fs-5" aria-hidden="true"></i><span class="badge"></span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                    aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+                    <i class="bi bi-list text-white fs-3" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+                    <li class="nav-item"><a class="nav-link" href="taller.html">Taller 2D</a></li>
+                    <li class="nav-item"><a class="nav-link" href="sobre-nosotros.html">Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                </ul>
+                <div class="navbar-acciones">
+                    <a href="login.html" class="btn-nav-login" data-ver="sin-sesion">Iniciar sesión</a>
+
+                    <a href="Admin/admin.html" class="btn-nav-admin d-none" data-ver="ADMIN" hidden>
+                        <i class="bi bi-grid-1x2" aria-hidden="true"></i>
+                        <span>Panel admin</span>
+                    </a>
+
+                    <div class="navbar-sesion d-none" data-ver="con-sesion" hidden>
+                        <span id="quien" class="navbar-quien"></span>
+                        <button type="button" id="salir" class="btn-nav-salir">Salir</button>
+                    </div>
+
+                    <a href="vista-carrito.html" class="carrito text-decoration-none d-none d-lg-inline-flex" aria-label="Ver carrito">
+                        <i class="bi bi-cart3 fs-5" aria-hidden="true"></i><span class="badge"></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="contenido-principal" class="container py-5 flex-grow-1">
+        <header class="encabezado-pagina-bs">
+            <h1 class="titulo-catalogo">Mis pedidos</h1>
+            <p class="subtitulo-catalogo">Consulta el historial, estado y detalle de tus compras en Blank Space.</p>
+        </header>
+
+        <div class="card pedidos-panel-card">
+            <div class="card-header pedidos-panel-header d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <h2 class="h5 mb-0 text-white">Historial de pedidos</h2>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <select id="filtro-estado-mios" class="form-select form-select-sm filtro-item" aria-label="Filtrar por estado" style="min-width: 180px;">
+                        <option value="" selected>Todos los estados</option>
+                        <option value="PENDIENTE">Pendiente</option>
+                        <option value="PAGADO">Pagado</option>
+                        <option value="ENVIADO">Enviado</option>
+                        <option value="ENTREGADO">Entregado</option>
+                        <option value="CANCELADO">Cancelado</option>
+                    </select>
+                    <span id="total-mis-pedidos" class="badge">Total: 0 pedidos</span>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Pedido</th>
+                                <th>Fecha</th>
+                                <th>Envío</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                                <th class="text-center">Detalle</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cuerpo-tabla-mis-pedidos">
+                            <tr>
+                                <td colspan="6" class="text-center py-4 text-muted">Cargando tus pedidos...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="modalMiPedido" tabindex="-1" aria-labelledby="modalMiPedidoLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header pedidos-panel-header">
+                        <h2 class="modal-title h5 text-white" id="modalMiPedidoLabel">Detalle de tu pedido</h2>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        <div class="row g-3 mb-3">
+                            <div class="col-sm-4">
+                                <span class="form-label fw-bold d-block mb-1">Pedido</span>
+                                <p id="mi-pedido-id" class="mb-0 fw-semibold">—</p>
+                            </div>
+                            <div class="col-sm-4">
+                                <span class="form-label fw-bold d-block mb-1">Estado</span>
+                                <div id="mi-pedido-estado">—</div>
+                            </div>
+                            <div class="col-sm-4">
+                                <span class="form-label fw-bold d-block mb-1">Total (incluye envío)</span>
+                                <p id="mi-pedido-total" class="mb-0 fw-semibold">—</p>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <span class="form-label fw-bold d-block mb-1">Dirección de envío</span>
+                            <p id="mi-pedido-direccion" class="mb-0 text-muted">—</p>
+                        </div>
+
+                        <div class="mb-0">
+                            <span class="form-label fw-bold d-block mb-2">Prendas y diseños</span>
+                            <div id="mi-pedido-items" class="pedido-items-lista">
+                                <p class="small text-muted mb-0">Cargando prendas...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn-secundario-bs" data-bs-dismiss="modal">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="avisos" class="avisos-bs" aria-live="polite"></div>
+
+    <footer class="footer footer-compacto">
+        <div class="container py-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <a href="../index.html" class="text-decoration-none d-inline-flex align-items-center">
+                <span class="logo">BS</span>
+                <span class="marca">BLANK SPACE</span>
+            </a>
+            <p class="mb-0 small">&copy; 2026 BLANKSPACE. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { prepararEncabezado } from '../JS/ui.js';
+        prepararEncabezado();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script type="module" src="../JS/paginas/misPedidos.js"></script>
+</body>
+
+</html>
