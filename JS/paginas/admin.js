@@ -85,6 +85,10 @@ async function confirmarEliminar() {
 
 document.addEventListener("DOMContentLoaded", () => {
   if (!exigirRol("ADMIN")) return;
+  document
+    .getElementById("btn-nuevo-producto")
+    ?.addEventListener("click", () => modalProducto.abrirCrear());
+  btnConfirmarEliminar?.addEventListener("click", confirmarEliminar);
   inicializarFiltros();
   cargarInventario();
 });

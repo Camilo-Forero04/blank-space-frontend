@@ -1,3 +1,5 @@
+import { API_URL } from "../../config.js";
+
 export const mapaColores = {
   blanco: "#f8f9fa",
   negro: "#212529",
@@ -31,6 +33,9 @@ export const normalizar = (texto) => quitarTildes(texto).trim().toLowerCase();
 
 export function resolverRutaImagen(imagen, prefijo = "../../") {
   if (!imagen) return IMAGEN_GENERICA;
+  if (imagen.startsWith("/api/")) {
+    return `${API_URL}${imagen}`;
+  }
   if (
     imagen.startsWith("data:") ||
     imagen.startsWith("http://") ||
