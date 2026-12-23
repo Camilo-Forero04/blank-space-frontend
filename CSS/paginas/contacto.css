@@ -1,0 +1,180 @@
+/* ==========================================================================
+   BLANK SPACE — Contacto
+   ========================================================================== */
+
+/* ---Estilos de formulario contacto */
+
+.etiqueta-form {
+  margin-bottom: 0.5rem;
+}
+
+.bloque-form {
+  margin-bottom: 1rem;
+}
+
+.nota-form {
+  margin-top: 1rem;
+  font-size: 15px;
+}
+
+.boton-enviar {
+  min-height: 44px;
+  color: var(--shadow-gray);
+  background-color: var(--white);
+  border: 1px solid var(--charcoal-blue);
+  border-radius: 20px;
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+
+
+
+/* Contacto: limpio, acento #ff6b4a exclusivo en Enviar mensaje y jerarquía corregida */
+.datos-contacto {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dato-contacto {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: var(--white);
+  border: 2px solid var(--shadow-gray);
+  padding: 16px;
+  box-shadow: 4px 4px 0 var(--shadow-gray);
+}
+
+@media (min-width: 768px) {
+  .dato-contacto {
+    box-shadow: 8px 8px 0 var(--shadow-gray);
+  }
+}
+
+.dato-contacto small {
+  display: block;
+  font-size: 14px;
+  color: var(--charcoal-blue);
+}
+
+.dato-contacto strong {
+  font-family: var(--font-title);
+  font-size: 16px;
+  color: var(--shadow-gray);
+}
+
+.dato-contacto .icono {
+  width: 44px;
+  height: 44px;
+  border-radius: 0;
+  border: 2px solid var(--shadow-gray);
+  background-color: var(--glaucous-pill);
+  color: var(--shadow-gray);
+  flex-shrink: 0;
+}
+
+.tarjeta-form {
+  background-color: var(--white);
+  color: var(--shadow-gray);
+  padding: 24px;
+}
+
+@media (min-width: 768px) {
+  .tarjeta-form {
+    padding: 32px;
+  }
+}
+
+.tarjeta-form .tarjeta-header {
+  border-bottom: 2px solid var(--soft-linen);
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+}
+
+.tarjeta-form .tarjeta-titulo {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--shadow-gray);
+}
+
+.tarjeta-form .icono-tomato {
+  width: 44px;
+  height: 44px;
+  background-color: var(--soft-linen);
+  color: var(--shadow-gray);
+  border: 2px solid var(--shadow-gray);
+  border-radius: 0;
+}
+
+.tarjeta-form legend.titulo-bloque {
+  float: none;
+  width: auto;
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--shadow-gray);
+  margin-bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tarjeta-form .etiqueta-form {
+  font-family: var(--font-title);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--shadow-gray);
+}
+
+.tarjeta-form .form-control {
+  border-radius: 0;
+  border: 2px solid var(--shadow-gray);
+  min-height: 44px;
+  font-size: 16px;
+  color: var(--shadow-gray);
+}
+
+.tarjeta-form .form-control::placeholder {
+  color: var(--text-placeholder);
+}
+
+.tarjeta-form .form-control:focus {
+  border-color: var(--tomato-ink);
+  box-shadow: 0 0 0 3px var(--tomato-20);
+}
+
+.tarjeta-form .boton-enviar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 28px;
+  background-color: var(--tomato);
+  color: var(--shadow-gray);
+  border: 2px solid var(--shadow-gray);
+  box-shadow: 4px 4px 0 var(--shadow-gray);
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.tarjeta-form .boton-enviar:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--shadow-gray);
+}
+
+.tarjeta-form .nota-form {
+  margin-top: 16px;
+  margin-bottom: 0;
+  font-size: 16px;
+  color: var(--charcoal-blue);
+}
+

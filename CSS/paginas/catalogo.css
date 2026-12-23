@@ -1,0 +1,542 @@
+/* ==========================================================================
+   BLANK SPACE — Catálogo (Filtros, Productos y Offcanvas Mi lista)
+   ========================================================================== */
+
+/*   CATÁLOGO */
+.titulo-catalogo-wrapper {
+  position: relative;
+  padding-top: 10px;
+}
+
+.titulo-catalogo {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--shadow-gray);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.linea-decorativa {
+  position: relative;
+  width: 60px;
+  margin: 0 auto 15px auto;
+}
+
+.subtitulo-catalogo {
+  font-size: 15px;
+  color: var(--charcoal-blue);
+  opacity: 0.85;
+  max-width: 500px;
+  margin: 0 auto;
+  font-weight: 500;
+}
+
+/* ---------- Panel de filtros ---------- */
+.panel-filtros {
+  background-color: var(--shadow-gray);
+  color: var(--white);
+  border-radius: 28px;
+  padding: 25px;
+}
+
+.contador-productos {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--charcoal-blue);
+}
+
+.boton-limpiar {
+  min-height: 44px;
+  background: none;
+  color: var(--shadow-gray);
+  border: 1px solid var(--charcoal-blue);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.boton-limpiar:hover {
+  color: var(--tomato);
+  border-color: var(--tomato);
+}
+
+/* ---------- Tarjeta de producto ---------- */
+.producto {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--shadow-gray);
+  color: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.producto:hover {
+  transform: translateY(-6px);
+}
+
+.producto-img {
+  height: 220px;
+  background-color: var(--charcoal-blue);
+}
+
+.producto-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.producto-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 10px;
+  padding: 16px;
+}
+
+.producto-nombre {
+  font-size: 16px;
+  margin: 0;
+}
+
+.producto-precio {
+  margin: 0;
+  font-weight: 700;
+  color: var(--tomato);
+}
+
+.producto-colores {
+  display: flex;
+  gap: 6px;
+}
+
+.punto {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--white-40);
+}
+
+.producto-tallas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.etiqueta-talla {
+  background-color: var(--charcoal-blue);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.sin-resultados {
+  text-align: center;
+  padding: 60px 20px;
+  border: 2px dashed var(--charcoal-blue);
+  border-radius: 20px;
+}
+
+.contenedor-panel {
+  align-self: flex-start;
+  margin-top: 4rem;
+}
+
+@media (min-width: 992px) {
+
+  .panel-personalizacion {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 220px);
+  }
+
+  #opciones-producto {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+  }
+
+  .panel-personalizacion>h2,
+  .acciones-producto {
+    flex: 0 0 auto;
+  }
+
+  .acciones-producto {
+    padding-top: 1rem;
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--white-15);
+  }
+
+  #opciones-producto::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  #opciones-producto::-webkit-scrollbar-thumb {
+    background: var(--white-35);
+    border-radius: 3px;
+  }
+
+  #opciones-producto {
+    scrollbar-width: thin;
+    /* para Firefox */
+    scrollbar-color: var(--white-35) transparent;
+  }
+}
+
+
+/* Botón "Mi lista" con su badge */
+.boton-lista {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  background-color: var(--shadow-gray);
+  color: var(--white);
+  border: 0;
+  border-radius: 20px;
+  padding: 7px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.boton-lista:hover {
+  background-color: var(--tomato);
+  color: var(--shadow-gray);
+}
+
+.badge-lista {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  background-color: var(--tomato);
+  color: var(--shadow-gray);
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.boton-lista:hover .badge-lista {
+  background-color: var(--shadow-gray);
+  color: white;
+}
+
+/* Panel lateral */
+.panel-lista {
+  background-color: var(--shadow-gray);
+  color: white;
+}
+
+.panel-lista .offcanvas-title {
+  font-size: 18px;
+}
+
+.lista-vacia {
+  color: var(--glaucous);
+  font-size: 14px;
+}
+
+.items-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.item-lista {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background-color: var(--charcoal-blue);
+  border-radius: 14px;
+}
+
+.item-lista img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.item-datos {
+  flex-grow: 1;
+}
+
+.item-nombre {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.item-precio {
+  margin: 2px 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tomato);
+}
+
+.item-cantidad {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.btn-cantidad {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--shadow-gray);
+  color: var(--white);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-cantidad:hover:not(:disabled) {
+  background-color: var(--tomato);
+  color: var(--shadow-gray);
+}
+
+.btn-cantidad:disabled {
+  opacity: 0.4;
+}
+
+.btn-quitar {
+  min-width: 44px;
+  min-height: 44px;
+  background: none;
+  border: 0;
+  color: var(--soft-linen);
+  font-size: 18px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.btn-quitar:hover {
+  color: var(--tomato);
+}
+
+/* Pie del panel */
+.pie-lista {
+  padding: 16px;
+  border-top: 1px solid var(--charcoal-blue);
+}
+
+.total-lista {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.total-lista strong {
+  color: var(--tomato);
+}
+
+.boton-vaciar {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px;
+  background: var(--tomato);
+  color: var(--shadow-gray);
+  border: 1px solid var(--tomato);
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.boton-vaciar:hover:not(:disabled) {
+  background: var(--shadow-gray);
+  border-color: var(--tomato);
+  color: var(--tomato);
+}
+
+.boton-vaciar:active:not(:disabled) {
+  background: var(--shadow-gray);
+  border-color: var(--shadow-gray);
+  color: var(--tomato);
+  opacity: 0.9;
+}
+
+.boton-vaciar:disabled {
+  background: var(--surface-disabled);
+  border-color: var(--surface-disabled);
+  color: var(--text-muted-dark);
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.boton-taller {
+  min-height: 44px;
+  background-color: var(--tomato);
+  color: var(--shadow-gray);
+  border: 1px solid var(--tomato);
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.boton-taller:hover {
+  background-color: var(--shadow-gray);
+  border-color: var(--tomato);
+  color: var(--tomato);
+}
+
+
+/* Superficies y sombras unificadas del catálogo */
+.panel-filtros,
+.producto,
+.sin-resultados {
+  border: 2px solid var(--shadow-gray);
+  box-shadow: 4px 4px 0 var(--shadow-gray);
+}
+
+@media (min-width: 768px) {
+  .panel-filtros,
+  .producto,
+  .sin-resultados {
+    box-shadow: 8px 8px 0 var(--shadow-gray);
+  }
+}
+
+/* Catálogo: panel blanco sin muescas negras, chips nítidos y 1 columna en 360px */
+.panel-filtros {
+  background-color: var(--white);
+  color: var(--shadow-gray);
+  padding: 24px;
+}
+
+.contador-productos {
+  font-family: var(--font-title);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--shadow-gray);
+}
+
+@media (max-width: 575.98px) {
+  #listaProductos > .col-6 {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+}
+
+#listaProductos .alert {
+  background-color: var(--tomato-tint-light);
+  color: var(--shadow-gray);
+  border: 2px solid var(--shadow-gray);
+  box-shadow: inset 6px 0 0 var(--tomato-fill), 4px 4px 0 var(--shadow-gray);
+  padding: 16px 20px 16px 24px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.producto {
+  background-color: var(--white);
+  color: var(--shadow-gray);
+}
+
+.producto-nombre {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--shadow-gray);
+}
+
+.producto-precio {
+  color: var(--tomato-ink);
+  font-size: 16px;
+}
+
+.etiqueta-talla {
+  background-color: var(--soft-linen);
+  color: var(--shadow-gray);
+  border: 1.5px solid var(--shadow-gray);
+  border-radius: 0;
+  font-size: 13px;
+  padding: 2px 8px;
+}
+
+.punto {
+  border: 1.5px solid var(--shadow-gray);
+}
+
+.producto-img {
+  border-bottom: 2px solid var(--shadow-gray);
+}
+
+/* Offcanvas Mi lista: alto contraste y jerarquía primaria vs destructiva */
+.panel-lista {
+  background-color: var(--shadow-gray);
+  color: var(--white);
+  border-left: 2px solid var(--soft-linen);
+}
+
+.panel-lista .offcanvas-title {
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.lista-vacia {
+  color: var(--glaucous-on-dark);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.boton-taller {
+  box-shadow: 4px 4px 0 var(--soft-linen);
+}
+
+.boton-taller:hover {
+  background-color: var(--tomato);
+  color: var(--shadow-gray);
+  border-color: var(--shadow-gray);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--soft-linen);
+}
+
+.boton-vaciar {
+  background: transparent;
+  color: var(--soft-linen);
+  border: 2px solid var(--white-35);
+  box-shadow: none;
+  font-family: var(--font-title);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.boton-vaciar:hover:not(:disabled) {
+  background: transparent;
+  border-color: var(--tomato);
+  color: var(--tomato);
+}
+
+.control-cantidad button,
+.btn-cantidad {
+  width: 44px;
+  height: 44px;
+}
+

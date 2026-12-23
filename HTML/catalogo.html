@@ -10,61 +10,78 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Space+Grotesk:wght@300..700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet" />
 
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
 
-  <link rel="stylesheet" href="../CSS/estilos.css" />
+  <link rel="stylesheet" href="../CSS/tokens.css" />
+  <link rel="stylesheet" href="../CSS/base.css" />
+  <link rel="stylesheet" href="../CSS/componentes.css" />
+  <link rel="stylesheet" href="../CSS/paginas/catalogo.css" />
 </head>
 
-<body class="d-flex flex-column min-vh-100">
+<body id="inicio" class="d-flex flex-column min-vh-100">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
 
   <!--  NAVBAR -->
-  <nav class="navbar navbar-expand-md navbar-bs py-3 sticky-top">
+  <nav class="navbar navbar-expand-lg navbar-bs sticky-top" aria-label="Navegación principal">
     <div class="container d-flex justify-content-between align-items-center">
       <a class="navbar-brand d-flex align-items-center" href="../index.html">
         <span class="logo">BS</span>
         <span class="marca">BLANK SPACE</span>
       </a>
 
-      <div class="d-flex align-items-center ms-auto gap-3 d-md-none">
-        <button class="navbar-toggler border-0 p-0" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
-          aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
-          <i class="bi bi-list text-white fs-3"></i>
-        </button>
-        <a href="#" class="carrito text-decoration-none d-flex align-items-center">
-          <i class="bi bi-cart3 fs-4"></i><span class="badge"></span>
+      <div class="d-flex align-items-center ms-auto gap-2 d-lg-none">
+        <a href="vista-carrito.html" class="carrito text-decoration-none" aria-label="Ver carrito">
+          <i class="bi bi-cart3 fs-5" aria-hidden="true"></i><span class="badge"></span>
         </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+          aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <i class="bi bi-list text-white fs-3" aria-hidden="true"></i>
+        </button>
       </div>
 
       <div class="collapse navbar-collapse" id="menu">
         <ul class="navbar-nav mx-auto">
           <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
-          <li class="nav-item"><a class="nav-link" href="sobre-nosotros.html">Sobre nosotros</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="catalogo.html">Catálogo</a></li>
+          <li class="nav-item"><a class="nav-link" href="taller.html">Taller 2D</a></li>
+          <li class="nav-item"><a class="nav-link" href="sobre-nosotros.html">Nosotros</a></li>
           <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
-          <li class="nav-item"><a class="nav-link active" href="catalogo.html">Catálogo</a></li>
-          <li class="nav-item"><a class="nav-link" href="./taller.html">Taller 2D</a></li>
         </ul>
-        <a href="#" class="carrito text-decoration-none d-none d-md-flex align-items-center">
-          <i class="bi bi-cart3 fs-4"></i><span class="badge"></span>
-        </a>
+
+        <div class="navbar-acciones">
+          <a href="login.html" class="btn-nav-login" data-ver="sin-sesion">Iniciar sesión</a>
+
+          <a href="Admin/admin.html" class="btn-nav-admin d-none" data-ver="ADMIN" hidden>
+            <i class="bi bi-grid-1x2" aria-hidden="true"></i>
+            <span>Panel admin</span>
+          </a>
+
+          <div class="navbar-sesion d-none" data-ver="con-sesion" hidden>
+            <span id="quien" class="navbar-quien"></span>
+            <button type="button" id="salir" class="btn-nav-salir">Salir</button>
+          </div>
+
+          <a href="vista-carrito.html" class="carrito text-decoration-none d-none d-lg-inline-flex" aria-label="Ver carrito">
+            <i class="bi bi-cart3 fs-5" aria-hidden="true"></i><span class="badge"></span>
+          </a>
+        </div>
       </div>
     </div>
   </nav>
 
   <!-----------------------------CATÁLOGO ---------------------- -->
-  <main class="container py-5 flex-grow-1">
+  <main id="contenido-principal" class="container py-5 flex-grow-1">
     <section id="catalogo">
 
-      <div class="text-center mb-5 titulo-catalogo-wrapper">
-        <span class="badge-subtitulo">NUESTRA COLECCIÓN</span>
-        <h1 class="titulo-catalogo">CATÁLOGO</h1>
-        <div class="linea-decorativa"></div>
+      <header class="encabezado-pagina-bs">
+        <h1 class="titulo-catalogo">Catálogo</h1>
         <p class="subtitulo-catalogo">Elige una prenda base y filtra por la talla y el color que necesitas.</p>
-      </div>
+      </header>
 
       <div class="panel-filtros mb-4">
         <div class="row g-4">
@@ -119,7 +136,7 @@
           <button type="button" id="limpiarFiltros" class="boton-limpiar">Limpiar filtros</button>
           <button type="button" class="boton-lista" data-bs-toggle="offcanvas" data-bs-target="#panelLista"
             aria-controls="panelLista">
-            <i class="bi bi-list-check"></i> Mi lista
+            <i class="bi bi-list-check" aria-hidden="true"></i> Mi lista
             <span id="badgeLista" class="badge-lista d-none">0</span>
           </button>
         </div>
@@ -135,89 +152,20 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container py-5">
-      <div class="row gy-4">
-
-        <div class="col-12 col-md-5">
-          <a href="../index.html" class="text-decoration-none d-inline-block">
+  <footer class="footer footer-compacto">
+    <div class="container py-4">
+      <div class="row gy-3 align-items-center">
+        <div class="col-12 col-md-4">
+          <a href="../index.html" class="text-decoration-none d-inline-flex align-items-center">
             <span class="logo">BS</span>
             <span class="marca">BLANK SPACE</span>
           </a>
-          <p class="fw-semibold mt-2">Tu diseño y personalidad en una prenda</p>
+          <p class="small mb-0 mt-1">Tu diseño y personalidad en una prenda</p>
+        </div>
 
-          <div class="mt-4">
-              <h6 class="fw-bold mb-3 text-center text-md-start">SÍGUENOS</h6>
-
-              <ul
-                class="list-unstyled d-flex flex-wrap justify-content-center justify-content-md-start gap-3 mb-0"
-              >
-                <li>
-                  <a
-                    href="https://github.com/Camilo-Forero04"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="social-link text-decoration-none"
-                  >
-                    <i class="bi bi-github" aria-hidden="true"></i>
-                    <span>Camilo-Forero04</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/IzaacAO"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="social-link text-decoration-none"
-                  >
-                    <i class="bi bi-github" aria-hidden="true"></i>
-                    <span>IzaacAO</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/DeVdMarca"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="social-link text-decoration-none"
-                  >
-                    <i class="bi bi-github" aria-hidden="true"></i>
-                    <span>DeVdMarca</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/JhonatanReyes276"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="social-link text-decoration-none"
-                  >
-                    <i class="bi bi-github" aria-hidden="true"></i>
-                    <span>JhonatanReyes276</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/nyckveramon-dotcom"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="social-link text-decoration-none"
-                  >
-                    <i class="bi bi-github" aria-hidden="true"></i>
-                    <span>nyckveramon-dotcom</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-        <div class="col-12 col-md-7">
-          <div class="text-md-end mb-4">
-            <a href="#catalogo" class="btn-pedido">Hacer un pedido <i class="bi bi-arrow-up-right"></i></a>
-          </div>
-
-          <nav class="footer-menu">
-            <ul class="list-unstyled d-flex flex-wrap justify-content-md-end gap-3 gap-lg-4 mb-0">
+        <div class="col-12 col-md-5">
+          <nav aria-label="Navegación del pie de página">
+            <ul class="list-unstyled d-flex flex-wrap justify-content-md-center gap-3 mb-0 footer-nav-list">
               <li><a href="../index.html" class="footer-link">Inicio</a></li>
               <li><a href="sobre-nosotros.html" class="footer-link">Sobre nosotros</a></li>
               <li><a href="contacto.html" class="footer-link">Contacto</a></li>
@@ -225,15 +173,25 @@
               <li><a href="taller.html" class="footer-link">Taller 2D</a></li>
             </ul>
           </nav>
-
-          <div class="text-md-end mt-4">
-            <a href="#" class="back-top">Volver arriba <i class="bi bi-arrow-up"></i></a>
-          </div>
         </div>
 
+        <div class="col-12 col-md-3 text-md-end">
+          <a href="#inicio" class="back-top">
+            Volver arriba
+            <i class="bi bi-arrow-up" aria-hidden="true"></i>
+          </a>
+        </div>
       </div>
-      <div class="copyright mt-5 pt-3">
-        <p class="mb-0">&copy; 2026 BLANKSPACE. Todos los derechos reservados.</p>
+
+      <div class="footer-meta mt-3 pt-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <p class="small mb-0">&copy; 2026 BLANKSPACE. Todos los derechos reservados.</p>
+        <ul class="list-unstyled d-flex flex-wrap gap-3 mb-0 footer-social-list">
+          <li><a href="https://github.com/Camilo-Forero04" target="_blank" rel="noopener noreferrer" class="social-link text-decoration-none"><i class="bi bi-github" aria-hidden="true"></i><span>Camilo-Forero04</span></a></li>
+          <li><a href="https://github.com/IzaacAO" target="_blank" rel="noopener noreferrer" class="social-link text-decoration-none"><i class="bi bi-github" aria-hidden="true"></i><span>IzaacAO</span></a></li>
+          <li><a href="https://github.com/DeVdMarca" target="_blank" rel="noopener noreferrer" class="social-link text-decoration-none"><i class="bi bi-github" aria-hidden="true"></i><span>DeVdMarca</span></a></li>
+          <li><a href="https://github.com/JhonatanReyes276" target="_blank" rel="noopener noreferrer" class="social-link text-decoration-none"><i class="bi bi-github" aria-hidden="true"></i><span>JhonatanReyes276</span></a></li>
+          <li><a href="https://github.com/nyckveramon-dotcom" target="_blank" rel="noopener noreferrer" class="social-link text-decoration-none"><i class="bi bi-github" aria-hidden="true"></i><span>nyckveramon-dotcom</span></a></li>
+        </ul>
       </div>
     </div>
   </footer>
@@ -255,7 +213,7 @@
         <strong id="totalLista">$0</strong>
       </div>
       <button type="button" id="btnIrTaller3D" class="boton-taller mb-2 w-100 py-2">
-        Ir al Taller 3D <i class="bi bi-box-seam"></i>
+        Ir al Taller 2D <i class="bi bi-brush" aria-hidden="true"></i>
       </button>
       <button type="button" id="vaciarLista" class="boton-vaciar">Vaciar lista</button>
     </div>
@@ -264,12 +222,9 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
     crossorigin="anonymous"></script>
-  <script src="../JS/datos.js"></script>
-  <script src="../JS/taller.js"></script>
-  <script src="../JS/catalogo.js"></script>
   <script type="module">
-  import { prepararEncabezado } from '../JS/ui.js';
-  prepararEncabezado();
+    import { prepararEncabezado } from '../JS/ui.js';
+    prepararEncabezado();
   </script>
   <script type="module" src="../JS/paginas/catalogo.js"></script>
 

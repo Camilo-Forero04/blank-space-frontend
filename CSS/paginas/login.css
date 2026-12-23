@@ -1,0 +1,462 @@
+/* ==========================================================================
+   BLANK SPACE — Login & Registro (Sistema unificado: lino, ink y sombra dura)
+   ========================================================================== */
+
+body.login-page {
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  background-color: var(--soft-linen);
+  background-image:
+    linear-gradient(to right, rgba(34, 37, 42, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 37, 42, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  font-family: var(--font-text);
+  color: var(--shadow-gray);
+  display: flex;
+  flex-direction: column;
+}
+
+.login-stage {
+  flex: 1 0 auto;
+  width: 100%;
+  padding: 40px 16px 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.65rem 1rem;
+  background-color: var(--shadow-gray);
+  color: var(--white);
+  border: 2px solid var(--tomato);
+  border-radius: 0;
+  font-family: var(--font-title);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tomato);
+  outline-offset: 3px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-title);
+  color: var(--shadow-gray);
+}
+
+/* Cabecera superior consistente en desktop y móvil */
+.login-topbar {
+  width: min(880px, 100%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.login-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--shadow-gray);
+}
+
+.login-brand-badge {
+  background-color: var(--shadow-gray);
+  color: var(--white);
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 4px 8px;
+  border-radius: 0;
+}
+
+.login-brand-nombre {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  color: var(--shadow-gray);
+}
+
+.login-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 20px;
+  background-color: var(--white);
+  color: var(--shadow-gray);
+  border: 2px solid var(--shadow-gray);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--shadow-gray);
+  font-family: var(--font-title);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.login-volver:hover {
+  background-color: var(--shadow-gray);
+  color: var(--white);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--shadow-gray);
+}
+
+/* Contenedor principal */
+.book-container {
+  width: min(880px, 100%);
+  min-height: 560px;
+  background-color: var(--white);
+  position: relative;
+  display: flex;
+  perspective: 1500px;
+  border: 2px solid var(--shadow-gray);
+  border-radius: 0 !important;
+  box-shadow: 8px 8px 0 var(--glaucous) !important;
+  overflow: hidden;
+}
+
+.page-base {
+  width: 50%;
+  min-height: 560px;
+  background-color: var(--white);
+}
+
+.moving-page {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 99;
+}
+
+.moving-page.flipped {
+  transform: rotateY(-180deg);
+}
+
+.page-side {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-left: 2px solid var(--shadow-gray);
+}
+
+.face-front,
+.face-back {
+  background-color: var(--shadow-gray);
+  background-image:
+    linear-gradient(to right, rgba(232, 226, 213, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 226, 213, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.face-back {
+  transform: rotateY(180deg);
+  border-left: 0;
+  border-right: 2px solid var(--shadow-gray);
+}
+
+.page-side h2 {
+  color: var(--white) !important;
+  font-size: 2.25rem;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+.page-side p {
+  color: var(--soft-linen);
+  font-size: 16px;
+  line-height: 1.55;
+  max-width: 28ch;
+}
+
+.cortina-brand {
+  display: inline-block;
+  font-size: 14px;
+  font-family: var(--font-title);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--shadow-gray);
+  background-color: var(--glaucous-pill);
+  border: 2px solid var(--soft-linen);
+  padding: 6px 14px;
+}
+
+.page-base .btn-danger,
+#modalRecuperar .btn-danger {
+  min-height: 48px;
+  padding: 12px 28px;
+  background-color: var(--tomato) !important;
+  border: 2px solid var(--shadow-gray) !important;
+  border-radius: 999px !important;
+  color: var(--shadow-gray) !important;
+  box-shadow: 4px 4px 0 var(--shadow-gray);
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.page-base .btn-danger:hover,
+#modalRecuperar .btn-danger:hover {
+  background-color: var(--tomato) !important;
+  border-color: var(--shadow-gray) !important;
+  color: var(--shadow-gray) !important;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--shadow-gray);
+}
+
+.moving-page .btn-outline-light {
+  min-height: 48px;
+  padding: 10px 28px;
+  background-color: var(--soft-linen) !important;
+  border: 2px solid var(--soft-linen) !important;
+  border-radius: 999px !important;
+  color: var(--shadow-gray) !important;
+  box-shadow: 4px 4px 0 var(--glaucous);
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.moving-page .btn-outline-light:hover {
+  background-color: var(--white) !important;
+  border-color: var(--white) !important;
+  color: var(--shadow-gray) !important;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--glaucous);
+}
+
+/* Mantener los enlaces del navbar sin sobrescribir por el selector global de login */
+.login-stage a {
+  color: var(--shadow-gray);
+}
+
+#linkOlvideContrasena {
+  color: var(--shadow-gray);
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+  font-weight: 600;
+}
+
+#linkOlvideContrasena:hover {
+  color: var(--tomato-ink);
+}
+
+#linkOlvideContrasena,
+.login-recordar-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+}
+
+/* Checkboxes accesibles de alto contraste */
+.page-base .form-check-input {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--shadow-gray);
+  border-radius: 0;
+  background-color: var(--white);
+  cursor: pointer;
+}
+
+.page-base .form-check-input:checked {
+  background-color: var(--shadow-gray);
+  border-color: var(--shadow-gray);
+}
+
+.page-base .form-check-input:focus {
+  border-color: var(--tomato-ink);
+  box-shadow: 0 0 0 3px var(--tomato-20);
+}
+
+.page-base .form-label {
+  font-family: var(--font-title);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--shadow-gray);
+  margin-bottom: 6px;
+}
+
+.page-base .form-control,
+#modalRecuperar .form-control {
+  min-height: 44px;
+  border-radius: 0;
+  border: 2px solid var(--shadow-gray);
+  color: var(--shadow-gray);
+  font-size: 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.page-base .form-control::placeholder,
+#modalRecuperar .form-control::placeholder {
+  color: var(--text-placeholder);
+}
+
+.page-base .form-control:focus,
+#modalRecuperar .form-control:focus {
+  background-color: var(--white);
+  border-color: var(--tomato-ink);
+  box-shadow: 0 0 0 3px var(--tomato-20);
+}
+
+.btn-toggle-pass {
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  border: none;
+  background: transparent;
+  color: var(--shadow-gray);
+  cursor: pointer;
+}
+
+.password-input {
+  background-image: none !important;
+  padding-right: 46px;
+}
+
+.page-base h1,
+.page-base h2 {
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* Modal recuperar contraseña consistente con el sistema */
+#modalRecuperar .modal-content {
+  border: 2px solid var(--shadow-gray) !important;
+  border-radius: 0 !important;
+  box-shadow: 8px 8px 0 var(--shadow-gray) !important;
+}
+
+#modalRecuperar .form-label {
+  font-family: var(--font-title);
+  font-size: 14px;
+  color: var(--shadow-gray);
+}
+
+/* Requisitos de contraseña */
+.requisitos {
+  display: none;
+  font-size: 14px;
+  padding-left: 1.25rem;
+}
+
+.requisitos.mostrar {
+  display: block;
+}
+
+.requisitos li {
+  color: var(--text-muted-light);
+}
+
+.requisitos li.valido {
+  color: var(--status-success);
+  font-weight: 600;
+}
+
+/* Pestañas móviles (ocultas en desktop) */
+.login-tabs-movil {
+  display: none;
+}
+
+/* Responsive móvil (< 992px): cero overflow horizontal */
+@media (max-width: 991.98px) {
+  .login-topbar {
+    max-width: 440px;
+  }
+
+  .book-container {
+    max-width: 440px;
+    min-height: auto;
+    display: block;
+    perspective: none;
+    box-shadow: 4px 4px 0 var(--shadow-gray) !important;
+  }
+
+  .moving-page {
+    display: none;
+  }
+
+  .login-tabs-movil {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 2px solid var(--shadow-gray);
+  }
+
+  .login-tab-btn {
+    min-height: 48px;
+    border: 0;
+    background-color: var(--soft-linen);
+    color: var(--shadow-gray);
+    font-family: var(--font-title);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .login-tab-btn.activo {
+    background-color: var(--shadow-gray);
+    color: var(--white);
+  }
+
+  .page-base {
+    width: 100%;
+    min-height: auto;
+    padding: 24px !important;
+  }
+
+  .book-container:not(.modo-registro) .register-form {
+    display: none !important;
+  }
+
+  .book-container.modo-registro .login-form {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moving-page {
+    transition: none;
+  }
+
+  .login-volver,
+  .page-base .btn-danger,
+  .moving-page .btn-outline-light {
+    transition: none;
+    transform: none !important;
+  }
+}

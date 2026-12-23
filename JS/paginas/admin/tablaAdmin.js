@@ -10,38 +10,11 @@ const btnLimpiarFiltros = document.querySelector("#btn-limpiar-filtros");
 let datosTabla = [];
 let fuse = null;
 
-function generarHTMLTooltip(variantes) {
-  const agrupado = {};
-  (variantes || []).forEach((v) => {
-    if (!agrupado[v.colorNombre]) agrupado[v.colorNombre] = [];
-    agrupado[v.colorNombre].push(`${escapar(v.tallaNombre)}: ${v.stock}`);
-  });
-
-  if (Object.keys(agrupado).length === 0) {
-    return "<div class='text-start p-1'>Sin variantes registradas</div>";
-  }
-
-  let html = `<div class='text-start p-1'><strong class='border-bottom d-block mb-1 pb-1'>Stock por Variación:</strong>`;
-  for (const [color, detalle] of Object.entries(agrupado)) {
-    html += `<div><strong class='text-capitalize'>${escapar(color)}:</strong> ${detalle.join(" | ")}</div>`;
-  }
-  html += `</div>`;
-  return html;
-}
-
-function inicializarTooltips() {
-  if (typeof bootstrap === "undefined") return;
-  document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => {
-    bootstrap.Tooltip.getInstance(el)?.dispose();
-    new bootstrap.Tooltip(el, { sanitize: false });
-  });
-}
-
 export function mostrarEstadoTabla(mensaje, clase = "text-secondary") {
   if (!tablaBody) return;
   tablaBody.innerHTML = `
     <tr>
-      <td colspan="8" class="text-center py-4 ${clase}">${escapar(mensaje)}</td>
+      <td colspan="7" class="text-center py-4 ${clase}">${escapar(mensaje)}</td>
     </tr>`;
 }
 
@@ -103,6 +76,14 @@ export function renderizarTabla(lista) {
         : "";
     const textoResumen = `${tallasProd.length} ${tallasProd.length === 1 ? "talla" : "tallas"} · ${coloresProd.length} ${coloresProd.length === 1 ? "color" : "colores"}`;
     const rutaImg = resolverRutaImagen(producto.imagen);
+    const totalUnidades = Number(producto.stock) || 0;
+    const estadoStock =
+      totalUnidades <= 0
+        ? { texto: "Agotado", clase: "stock-agotado", icono: "bi-x-circle" }
+        : totalUnidades <= 5
+          ? { texto: "Bajo", clase: "stock-bajo", icono: "bi-exclamation-circle" }
+          : { texto: "Disponible", clase: "stock-disponible", icono: "bi-check-lg" };
+    const etiquetaUnidades = `${totalUnidades} ${totalUnidades === 1 ? "ud" : "uds"}`;
 
     fila.innerHTML = `
       <th class="text-center align-middle">${producto.id}</th>
@@ -110,26 +91,26 @@ export function renderizarTabla(lista) {
         <img src="${escapar(rutaImg)}" alt="${escapar(producto.nombre)}" class="img-thumbnail" style="width: 50px; height: 50px; object-fit: cover;">
       </td>
       <td class="align-middle fw-semibold">${escapar(producto.nombre)}</td>
-      <td class="align-middle fw-bold" style="color: var(--tomato);">${formatoPrecio(producto.precio)}</td>
+      <td class="align-middle fw-bold precio-admin-tabla">${formatoPrecio(producto.precio)}</td>
       <td class="align-middle">
-        <span class="badge bg-secondary p-2"
-              style="cursor: pointer;"
-              data-bs-toggle="tooltip"
-              data-bs-html="true"
-              data-bs-title="${generarHTMLTooltip(producto.variantes).replace(/"/g, "&quot;")}">
-          ${producto.stock} <i class="bi bi-info-circle ms-1"></i>
-        </span>
+        <div class="celda-stock-admin">
+          <div class="stock-info-grupo">
+            <span class="stock-total-unidades">${etiquetaUnidades}</span>
+            <span class="badge stock-badge ${estadoStock.clase}">
+              <i class="bi ${estadoStock.icono}" aria-hidden="true"></i>
+              ${estadoStock.texto}
+            </span>
+          </div>
+          <button type="button" class="btn btn-sm btn-glaucous btn-ver-tallas" onclick="verVariantes(${producto.id})">
+            Ver tallas
+          </button>
+        </div>
       </td>
       <td class="align-middle">
         <div class="d-flex flex-column gap-1">
           <div class="d-flex align-items-center gap-1">${htmlPuntosColor}${htmlExtraColor}</div>
           <span class="resumen-conteo">${textoResumen}</span>
         </div>
-      </td>
-      <td class="align-middle text-center">
-        <button type="button" class="btn btn-sm btn-glaucous" onclick="verVariantes(${producto.id})">
-          <i class="bi bi-grid"></i> Detalle
-        </button>
       </td>
       <td class="align-middle text-center">
         <div class="d-inline-flex gap-1">
@@ -146,7 +127,6 @@ export function renderizarTabla(lista) {
     tablaBody.appendChild(fila);
   });
 
-  inicializarTooltips();
   prepararFiltros();
 }
 
@@ -224,54 +204,118 @@ export function inicializarFiltros() {
 export function mostrarModalVariantes(producto) {
   if (!producto) return;
   const titulo = document.getElementById("modalVariantesTitulo");
+  const subtitulo = document.getElementById("modalVariantesSubtitulo");
   const contenido = document.getElementById("contenido-variantes");
   if (!contenido) return;
 
-  if (titulo) titulo.textContent = `Variantes — ${producto.nombre}`;
-
-  const htmlTallas = (producto.tallas || [])
-    .map((t) => `<span class="badge bg-secondary me-1">${escapar(t)}</span>`)
-    .join("");
-
-  const htmlColores = (producto.colores || [])
-    .map((c) => {
-      const bg = mapaColores[normalizar(c)] || "#adb5bd";
-      return `<span class="badge bg-dark text-light border border-secondary me-1 mb-1 text-capitalize d-inline-flex align-items-center gap-1">
-        <span class="d-inline-block rounded-circle border" style="width: 12px; height: 12px; background-color: ${bg};"></span>
-        ${escapar(c)}
-      </span>`;
-    })
-    .join("");
-
   const variantes = producto.variantes || [];
-  let htmlStock = "";
-  if (variantes.length > 0) {
-    const filas = variantes
-      .map(
-        (v) => `
-          <tr>
-            <td class="text-capitalize">${escapar(v.colorNombre)}</td>
-            <td>${escapar(v.tallaNombre)}</td>
-            <td class="fw-semibold">${v.stock}</td>
-          </tr>`,
-      )
-      .join("");
-    htmlStock = `
-      <h6 class="mt-3 mb-2">Stock por variante</h6>
-      <table class="table table-dark table-sm table-bordered mb-0">
-        <thead>
-          <tr><th>Color</th><th>Talla</th><th>Cantidad</th></tr>
-        </thead>
-        <tbody>${filas}</tbody>
-      </table>`;
+  const totalUnidades =
+    producto.stock != null
+      ? Number(producto.stock) || 0
+      : variantes.reduce((acc, v) => acc + (Number(v.stock) || 0), 0);
+  const categoria = producto.categoriaNombre || "Sin categoría";
+  const textoUnidades = `${totalUnidades} ${totalUnidades === 1 ? "unidad" : "unidades"} en total`;
+
+  if (titulo) titulo.textContent = producto.nombre || "Producto";
+  if (subtitulo) {
+    subtitulo.textContent = `${categoria} · ${textoUnidades}`;
   }
 
-  contenido.innerHTML = `
-    <div class="mb-2"><strong>Categoría:</strong> ${escapar(producto.categoriaNombre || "Sin categoría")}</div>
-    <div class="mb-2"><strong>Tallas:</strong> ${htmlTallas || "Sin tallas"}</div>
-    <div class="mb-2"><strong>Colores:</strong> ${htmlColores || "Sin colores"}</div>
-    ${htmlStock}
-  `;
+  const colores = [];
+  const coloresVistos = new Set();
+  const agregarColor = (c) => {
+    const clave = normalizar(c);
+    if (!clave || coloresVistos.has(clave)) return;
+    coloresVistos.add(clave);
+    colores.push(c);
+  };
+  (producto.colores || []).forEach(agregarColor);
+  variantes.forEach((v) => agregarColor(v.colorNombre));
+
+  const tallas = [];
+  const tallasVistas = new Set();
+  const agregarTalla = (t) => {
+    const clave = normalizar(t);
+    if (!clave || tallasVistas.has(clave)) return;
+    tallasVistas.add(clave);
+    tallas.push(t);
+  };
+  (producto.tallas || []).forEach(agregarTalla);
+  variantes.forEach((v) => agregarTalla(v.tallaNombre));
+
+  const mapaStock = new Map();
+  variantes.forEach((v) => {
+    const clave = `${normalizar(v.colorNombre)}|${normalizar(v.tallaNombre)}`;
+    mapaStock.set(clave, Number(v.stock) || 0);
+  });
+
+  if (colores.length === 0 || tallas.length === 0) {
+    contenido.innerHTML = `<p class="mb-0 text-muted">Sin variantes registradas para este producto.</p>`;
+  } else {
+    const cabeceraTallas = tallas
+      .map((t) => `<th scope="col" class="text-center">${escapar(t)}</th>`)
+      .join("");
+
+    const filasMatriz = colores
+      .map((color) => {
+        const bg = mapaColores[normalizar(color)] || "#adb5bd";
+        const celdas = tallas
+          .map((talla) => {
+            const clave = `${normalizar(color)}|${normalizar(talla)}`;
+            if (!mapaStock.has(clave)) {
+              return `<td class="matriz-celda matriz-celda-vacia text-center"><span class="matriz-guion" aria-label="Sin variante">—</span></td>`;
+            }
+            const cantidad = mapaStock.get(clave);
+            if (cantidad <= 0) {
+              return `
+                <td class="matriz-celda matriz-celda-agotado text-center">
+                  <span class="matriz-cantidad">0</span>
+                  <span class="matriz-estado">Agotado</span>
+                </td>`;
+            }
+            if (cantidad <= 5) {
+              return `
+                <td class="matriz-celda matriz-celda-bajo text-center">
+                  <span class="matriz-cantidad">${cantidad}</span>
+                  <span class="matriz-estado">Bajo</span>
+                </td>`;
+            }
+            return `
+              <td class="matriz-celda matriz-celda-ok text-center">
+                <span class="matriz-cantidad">${cantidad}</span>
+              </td>`;
+          })
+          .join("");
+
+        return `
+          <tr>
+            <th scope="row" class="matriz-color-th">
+              <span class="matriz-color-celda">
+                <span class="matriz-color-muestra" style="background-color: ${bg};" aria-hidden="true"></span>
+                <span class="text-capitalize">${escapar(color)}</span>
+              </span>
+            </th>
+            ${celdas}
+          </tr>`;
+      })
+      .join("");
+
+    contenido.innerHTML = `
+      <div class="matriz-variantes-scroll table-responsive">
+        <table class="table matriz-variantes-tabla align-middle mb-0">
+          <thead>
+            <tr>
+              <th scope="col">Color</th>
+              ${cabeceraTallas}
+            </tr>
+          </thead>
+          <tbody>
+            ${filasMatriz}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
 
   const modalEl = document.getElementById("modalVariantes");
   if (modalEl && typeof bootstrap !== "undefined") {

@@ -97,6 +97,24 @@ export function crearControladorModal({ obtenerEstado, alGuardar }) {
     return tallas;
   }
 
+  function nombreArchivoImagen(url) {
+    const limpia = String(url || "").split("?")[0].split("#")[0];
+    const partes = limpia.split("/").filter(Boolean);
+    return partes.length ? partes[partes.length - 1] : limpia || "Imagen";
+  }
+
+  function actualizarTotalStockModal() {
+    const totalEl = document.getElementById("total-stock-modal");
+    if (!totalEl || !contenedorVariantes) return;
+    let total = 0;
+    contenedorVariantes
+      .querySelectorAll(".input-stock-variante")
+      .forEach((input) => {
+        total += Math.max(0, parseInt(input.value, 10) || 0);
+      });
+    totalEl.textContent = `${total} ${total === 1 ? "ud" : "uds"}`;
+  }
+
   function actualizarInputsDeStock() {
     if (!contenedorVariantes) return;
 
@@ -105,7 +123,7 @@ export function crearControladorModal({ obtenerEstado, alGuardar }) {
 
     if (coloresArray.length === 0 || tallasArray.length === 0) {
       contenedorVariantes.innerHTML =
-        '<span style="color: #ffffff !important; font-size: 14px;">Selecciona tallas y colores para asignar el stock.</span>';
+        '<p class="mb-0 modal-variantes-vacio">Selecciona tallas y colores para asignar el stock.</p>';
       return;
     }
 
@@ -117,24 +135,66 @@ export function crearControladorModal({ obtenerEstado, alGuardar }) {
           input.value;
       });
 
-    let html = "";
-    coloresArray.forEach((color) => {
-      tallasArray.forEach((talla) => {
-        const clave = `${color.id}__${talla.id}`;
-        const valor = valoresPrevios[clave] ?? "0";
-        html += `
-          <div class="d-flex justify-content-between align-items-center bg-secondary p-2 rounded mb-2">
-            <label class="mb-0 text-white text-capitalize" style="color: #ffffff !important;">${escapar(color.nombre)} - Talla ${escapar(talla.nombre)}</label>
-            <input type="number" min="0" class="form-control form-control-sm input-stock-variante"
-                   style="width: 100px;"
-                   data-color-id="${color.id}"
-                   data-talla-id="${talla.id}"
-                   value="${valor}" required>
-          </div>`;
-      });
-    });
+    const cabeceraTallas = tallasArray
+      .map(
+        (talla) =>
+          `<th scope="col" class="text-center">${escapar(talla.nombre)}</th>`,
+      )
+      .join("");
 
-    contenedorVariantes.innerHTML = html;
+    const filas = coloresArray
+      .map((color) => {
+        const bg = mapaColores[normalizar(color.nombre)] || "#adb5bd";
+        const celdas = tallasArray
+          .map((talla) => {
+            const clave = `${color.id}__${talla.id}`;
+            const valor = valoresPrevios[clave] ?? "0";
+            return `
+              <td class="matriz-celda matriz-celda-input text-center">
+                <input type="number" min="0"
+                       class="form-control form-control-sm input-stock-variante matriz-stock-input"
+                       data-color-id="${color.id}"
+                       data-talla-id="${talla.id}"
+                       aria-label="Stock ${escapar(color.nombre)} talla ${escapar(talla.nombre)}"
+                       value="${valor}" required>
+              </td>`;
+          })
+          .join("");
+
+        return `
+          <tr>
+            <th scope="row" class="matriz-color-th">
+              <span class="matriz-color-celda">
+                <span class="matriz-color-muestra" style="background-color: ${bg};" aria-hidden="true"></span>
+                <span class="text-capitalize">${escapar(color.nombre)}</span>
+              </span>
+            </th>
+            ${celdas}
+          </tr>`;
+      })
+      .join("");
+
+    contenedorVariantes.innerHTML = `
+      <div class="matriz-variantes-scroll table-responsive">
+        <table class="table matriz-variantes-tabla align-middle mb-0">
+          <thead>
+            <tr>
+              <th scope="col">Color</th>
+              ${cabeceraTallas}
+            </tr>
+          </thead>
+          <tbody>
+            ${filas}
+          </tbody>
+        </table>
+      </div>
+      <div class="matriz-stock-total">
+        <span>Total de unidades</span>
+        <strong id="total-stock-modal">0 uds</strong>
+      </div>
+    `;
+
+    actualizarTotalStockModal();
   }
 
   function mostrarTallas(tallasIdsSeleccionar = null) {
@@ -155,7 +215,7 @@ export function crearControladorModal({ obtenerEstado, alGuardar }) {
 
     if (opciones.length === 0) {
       tallaContenedor.innerHTML =
-        '<span class="small text-secondary">Selecciona un tipo de prenda para ver las tallas.</span>';
+        '<span class="small modal-variantes-vacio">Selecciona un tipo de prenda para ver las tallas.</span>';
       actualizarInputsDeStock();
       return;
     }
@@ -163,7 +223,7 @@ export function crearControladorModal({ obtenerEstado, alGuardar }) {
     tallaContenedor.innerHTML = opciones
       .map(
         (t) =>
-          `<button type="button" class="chip-talla${idsPrevios.includes(t.id) ? " activo" : ""}" data-talla-id="${t.id}" data-talla="${escapar(t.nombre)}">${escapar(t.nombre)}</button>`,
+          `<button type="button" class="chip-talla${idsPrevios.includes(t.id) ? " activo" : ""}" data-talla-id="${t.id}" data-talla="${escapar(t.nombre)}"><i class="bi bi-check-lg chip-talla-check" aria-hidden="true"></i><span>${escapar(t.nombre)}</span></button>`,
       )
       .join("");
 
@@ -219,7 +279,7 @@ export function crearControladorModal({ obtenerEstado, alGuardar }) {
         imagenes
           .map(
             (img) =>
-              `<option value="${img.id}" data-url="${escapar(img.imagenUrl)}">#${img.id} — ${escapar(img.imagenUrl)}</option>`,
+              `<option value="${img.id}" data-url="${escapar(img.imagenUrl)}">${escapar(img.nombreArchivo || nombreArchivoImagen(img.imagenUrl))}</option>`,
           )
           .join("");
     }
@@ -279,6 +339,7 @@ export function crearControladorModal({ obtenerEstado, alGuardar }) {
       );
       input.value = variante ? variante.stock : 0;
     });
+    actualizarTotalStockModal();
 
     if (selectImagenExistente) {
       selectImagenExistente.value = producto.imagenProductoId
@@ -398,6 +459,12 @@ export function crearControladorModal({ obtenerEstado, alGuardar }) {
     if (!swatch) return;
     swatch.classList.toggle("activo");
     actualizarInputsDeStock();
+  });
+
+  contenedorVariantes?.addEventListener("input", (e) => {
+    if (e.target.closest(".input-stock-variante")) {
+      actualizarTotalStockModal();
+    }
   });
 
   inputImagen?.addEventListener("change", () => {

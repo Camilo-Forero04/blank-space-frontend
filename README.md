@@ -1,107 +1,143 @@
-# Blank Space — E-commerce & Taller de Personalización de Prendas
+# Blank Space — Frontend
 
-**Blank Space** es una aplicación web frontend para el diseño y compra de prendas personalizadas (camisetas, gorras y medias). Permite explorar el catálogo, personalizar diseños directamente sobre la prenda en un taller interactivo 2D, gestionar el carrito de compras y administrar inventario con variantes de color y talla.
+Aplicación web de comercio electrónico y **Taller 2D** para personas y marcas que quieren personalizar camisetas, gorras y medias bajo demanda sin depender de software de diseño externo. Permite subir arte propio sobre la prenda, calcular precios según técnica (*estampado* o *bordado*), completar pedidos con autenticación JWT y administrar inventario y órdenes desde un panel dedicado.
 
 **Demo en vivo:** https://jhonatanreyes276.github.io/ProyectoFinal-Frontend/
 
----
-
-## Funcionalidades principales
-
-- **Inicio (`index.html`):** presentación de la marca, carrusel principal y acceso directo a las secciones del sitio.
-- **Catálogo (`HTML/catalogo.html`):** visualización dinámica de productos con precios, tallas y colores disponibles.
-- **Taller 2D (`HTML/taller.html`):** editor interactivo sobre HTML5 `<canvas>` que permite:
-  - Elegir prenda, talla y color.
-  - Subir un logotipo o imagen propia.
-  - Ajustar tamaño, rotación, posición (X/Y), volteo horizontal (espejo) y guías visuales.
-  - Alternar entre acabado **estampado** y **bordado** con cálculo automático del recargo y total.
-- **Carrito de compras (`HTML/vista-carrito.html`):** gestión de productos seleccionados y resumen del pedido persistido en `localStorage`.
-- **Login y Registro (`HTML/login.html`):** formulario con animación de cambio de vista, validación en tiempo real y manejo de sesión en `localStorage`.
-- **Panel de Administración (`HTML/Admin/admin.html`):**
-  - Gestión de catálogo y stock detallado por combinación de **color y talla**.
-  - Búsqueda en tiempo real con **Fuse.js** y selectores avanzados con **Choices.js**.
-  - Vista de gestión de pedidos (`HTML/vistasPedidos.html`).
-- **Sobre nosotros y Contacto (`HTML/sobre-nosotros.html`, `HTML/contacto.html`):** historia del proyecto, presentación del equipo y formulario de contacto.
-
----
-
-## Tecnologías utilizadas
-
-- **Frontend:** HTML5, CSS3 (Custom Properties, diseño responsive), JavaScript (ES6+, Canvas API, `localStorage`).
-- **UI & Tipografía:** Bootstrap 5.3.8, Bootstrap Icons 1.11.3, Font Awesome, Google Fonts (`Space Grotesk` e `Inter`).
-- **Librerías JS:** [Fuse.js](https://www.fusejs.io/) (búsqueda difusa) y [Choices.js](https://choices-js.github.io/Choices/) (selectores múltiples en admin).
-- **Base de datos (modelado):** PostgreSQL (`data-base/BlankSpace DataBase.sql` y diagrama ER).
-
----
-
-## Estructura del proyecto
-
-```text
-proyecto-final-frontend/
-├── index.html                  # Página principal
-├── HTML/
-│   ├── catalogo.html           # Catálogo de prendas
-│   ├── taller.html             # Taller interactivo 2D
-│   ├── vista-carrito.html      # Carrito de compras
-│   ├── login.html              # Inicio de sesión y registro
-│   ├── sobre-nosotros.html     # Información de la marca y equipo
-│   ├── contacto.html           # Formulario de contacto
-│   ├── vistasPedidos.html      # Gestión de pedidos
-│   └── Admin/
-│       └── admin.html          # Panel de administración de inventario
-├── CSS/
-│   ├── estilos.css             # Estilos globales y tema visual
-│   ├── carrito.css             # Estilos específicos del carrito
-│   └── styleLogin.css          # Estilos y animación del login
-├── JS/
-│   ├── datos.js                # Catálogo base y variantes iniciales
-│   ├── catalogo.js             # Lógica del catálogo
-│   ├── taller.js               # Motor de personalización en Canvas 2D
-│   ├── carrito.js              # Lógica del carrito y localStorage
-│   ├── scriptLogin.js          # Registro, login y sesión
-│   ├── contacto.js             # Validación del formulario de contacto
-│   └── admin.js                # CRUD de productos y stock por variante
-├── IMG/                        # Recursos gráficos y favicon (favicon.svg)
-└── data-base/
-    ├── BlankSpace DataBase.sql # Script SQL (PostgreSQL)
-    └── Diagrama Blank Space.png# Diagrama entidad-relación
+```mermaid
+flowchart LR
+  UI["Frontend Estático<br/>HTML · CSS Modular · ES Modules"] -->|REST + JWT| API["blank-space-api<br/>Spring Boot (Render)"]
+  UI -->|Upload imágenes admin| SB["Supabase Storage<br/>Bucket productos"]
+  API --> DB[("PostgreSQL")]
 ```
 
 ---
 
-## Cómo ejecutar el proyecto en local
+## Requisitos previos
 
-No requiere instalación de dependencias ni paso de compilación.
-
-1. Clona el repositorio:
-   ```bash
-   git clone https://github.com/Camilo-Forero04/proyecto-final-frontend.git
-   cd proyecto-final-frontend
-   ```
-2. Abre el proyecto con un servidor local (recomendado para evitar restricciones del navegador con `file://`):
-   - **VS Code:** clic derecho en `index.html` → **Open with Live Server**.
-   - **Python:**
-     ```bash
-     python3 -m http.server 5500
-     ```
-     Luego abre `http://localhost:5500` en tu navegador.
+- **Navegador moderno** con soporte para ES Modules y HTML5 Canvas (Chrome/Edge >= 110, Firefox >= 110 o Safari >= 16).
+- **Servidor HTTP local** (uno de los siguientes):
+  - **Python >= 3.10** (recomendado para levantar rápido en local), o
+  - **Node.js >= 20** (para `npx serve` y validación de sintaxis con `node --check`), o
+  - Extensión **Live Server** en VS Code.
+- **Backend activo:** instancia de `blank-space-api` en Render o ejecutándose en local.
 
 ---
 
-## Base de datos
+## Instalación y configuración
 
-En la carpeta `data-base/` se incluye el diseño relacional del proyecto preparado para integración con backend:
+1. Clona el repositorio y entra en la carpeta:
 
-- **Script SQL:** [BlankSpace DataBase.sql](data-base/BlankSpace%20DataBase.sql) (PostgreSQL), con las tablas `usuario`, `rol`, `producto`, `productos_variantes`, `categoria_prenda`, `colores`, `tallas`, `imagenes_productos`, `disenio`, `categoria_disenio`, `pedido` y `detalle_envio`.
-- **Diagrama ER:** [Diagrama Blank Space.png](data-base/Diagrama%20Blank%20Space.png).
+```bash
+git clone https://github.com/Camilo-Forero04/proyecto-final-frontend.git
+cd proyecto-final-frontend
+```
+
+2. Configura los endpoints en `JS/config.js` según tu entorno (no requiere `npm install` ni compilación):
+
+| Variable (`JS/config.js`) | Requerida | Qué controla |
+| :--- | :--- | :--- |
+| `API_URL` | Sí | URL base de `blank-space-api` (p. ej. `http://localhost:8080` en local o tu servicio en Render). |
+| `SUPABASE_URL` | Opcional* | URL de tu proyecto de Supabase para subir imágenes de producto desde el panel admin. |
+| `SUPABASE_ANON_KEY` | Opcional* | Clave pública (*publishable/anon*) de Supabase Storage. Nunca coloques claves `service_role`. |
+| `SUPABASE_BUCKET` | Opcional* | Nombre del bucket público de Storage (por defecto `productos`). |
+
+*\*Si `SUPABASE_URL` o `SUPABASE_ANON_KEY` están vacíos, el panel admin sube las imágenes automáticamente al respaldo binario del backend (`POST /api/imagenes-producto/subir`).*
 
 ---
 
-## Equipo — Grupo 1 (Generation)
+## Uso y ejecución
+
+### Desarrollo local
+
+Sirve el proyecto en el puerto `5500` (el origen autorizado por defecto en `CORS_ORIGENES` del backend):
+
+```bash
+python3 -m http.server 5500 --bind 127.0.0.1
+```
+
+Abre `http://127.0.0.1:5500` en tu navegador. *(Si prefieres VS Code, abre `index.html` con **Live Server** en el puerto `5500`.)*
+
+### Producción
+
+El frontend es 100% estático: cualquier push a la rama publicada en GitHub Pages despliega directamente `index.html`, `HTML/`, `CSS/`, `JS/` e `IMG/` sin paso de build.
+
+---
+
+## Comandos principales
+
+```bash
+# Levantar servidor local en el puerto configurado para CORS
+python3 -m http.server 5500 --bind 127.0.0.1
+
+# Validar sintaxis de todos los módulos JavaScript (Node.js >= 20)
+for f in JS/*.js JS/paginas/*.js JS/paginas/admin/*.js; do node --check "$f" || exit 1; done
+```
+
+---
+
+## Estructura de carpetas
+
+```text
+proyecto-final-frontend/
+├── index.html                   # Inicio (Hero, Destacados top 3 y Reseñas reales)
+├── DESIGN.md                    # Sistema de diseño, tokens WCAG AA y guía visual
+├── HTML/
+│   ├── catalogo.html            # Catálogo filtrable y offcanvas "Mi lista"
+│   ├── taller.html              # Taller 2D interactivo sobre Canvas
+│   ├── vista-carrito.html       # Carrito, datos de envío y creación de pedido
+│   ├── login.html               # Inicio de sesión, registro y recuperación
+│   ├── sobre-nosotros.html      # Historia, pilares y equipo
+│   ├── contacto.html            # Formulario de contacto validado
+│   ├── vistasPedidos.html       # Gestión de pedidos, estados y diseños (ADMIN)
+│   └── Admin/
+│       └── admin.html           # Inventario, matriz de stock y CRUD (ADMIN)
+├── CSS/
+│   ├── tokens.css               # Variables globales de color, tipografía y swatches
+│   ├── base.css                 # Reset, navbar, footer, botones base y reduced-motion
+│   ├── componentes.css          # Toasts, alertas inline, chips y badges de estado
+│   └── paginas/                 # Hojas aisladas por vista (inicio, catalogo, taller, etc.)
+├── JS/
+│   ├── config.js                # URLs de API y Supabase Storage
+│   ├── api.js                   # Cliente HTTP con timeout y manejo de errores JWT
+│   ├── sesion.js                # Gestión de token JWT en sessionStorage
+│   ├── ui.js                    # Navbar por rol, toasts y estados de carga
+│   ├── formato.js               # Formateo de precios, fechas y escape XSS
+│   ├── contacto.js              # Validación de contacto
+│   ├── pedidosAdmin.js          # Listado, filtros y detalle con diseños de pedidos
+│   └── paginas/                 # Controladores por vista + sub-módulos de admin/
+├── IMG/                         # Activos WebP, favicon.svg e imágenes de catálogo
+└── data-base/                   # Dump SQL de referencia y diagrama ER (PostgreSQL)
+```
+
+Para detalles de paleta, tipografía, componentes y criterios de accesibilidad, consulta [DESIGN.md](DESIGN.md).
+
+---
+
+## API y endpoints principales
+
+El frontend consume `blank-space-api` (documentación interactiva disponible en `<API_URL>/swagger-ui.html`):
+
+- **Autenticación:** `POST /api/auth/login`, `POST /api/auth/registro`, recuperación de contraseña.
+- **Catálogo y destacados:** `GET /api/productos`, `GET /api/productos/destacados`, `GET /api/productos-variantes`, `GET /api/imagenes-producto`.
+- **Reseñas:** `GET /api/resenas`, `POST /api/resenas`, `DELETE /api/resenas/{id}`.
+- **Taller y pedidos:** `POST /api/diseños`, `POST /api/pedidos`, `POST /api/detalle_pedidos`, `GET /api/pedidos/{id}/detalles`, `PUT /api/pedidos/{id}/estado`.
+
+---
+
+## Despliegue
+
+- **Frontend:** publicado automáticamente en **GitHub Pages** desde la rama principal.
+- **Backend:** servicio Docker/Spring Boot en **Render** conectado a **PostgreSQL**.
+- **Imágenes:** bucket público `productos` en **Supabase Storage** (con respaldo en `/api/imagenes-producto/{id}/archivo`).
+
+---
+
+## Equipo
 
 | Integrante | GitHub |
-| --- | --- |
-| Camilo Alexander Forero Macilla | [@Camilo-Forero04](https://github.com/Camilo-Forero04) |
+| :--- | :--- |
+| Camilo Alexander Forero Mancilla | [@Camilo-Forero04](https://github.com/Camilo-Forero04) |
 | Isaac Alarcón | [@IzaacAO](https://github.com/IzaacAO) |
 | David Marca | [@DeVdMarca](https://github.com/DeVdMarca) |
 | Jhonatan Reyes | [@JhonatanReyes276](https://github.com/JhonatanReyes276) |

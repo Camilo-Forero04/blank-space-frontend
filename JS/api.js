@@ -9,7 +9,9 @@ export class ErrorApi extends Error {
     }
 }
 
-export async function pedir(ruta, { metodo = 'GET', cuerpo } = {}) {
+const TIMEOUT_PREDETERMINADO_MS = 15000;
+
+export async function pedir(ruta, { metodo = 'GET', cuerpo, timeout = TIMEOUT_PREDETERMINADO_MS } = {}) {
     const encabezados = {};
     if (cuerpo !== undefined) encabezados['Content-Type'] = 'application/json';
 
@@ -17,15 +19,24 @@ export async function pedir(ruta, { metodo = 'GET', cuerpo } = {}) {
     const token = ruta.startsWith('/api/auth/') || rutaPublica ? null : leerToken();
     if (token) encabezados['Authorization'] = `Bearer ${token}`;
 
+    const controlador = new AbortController();
+    const temporizador = setTimeout(() => controlador.abort(), timeout);
+
     let respuesta;
     try {
         respuesta = await fetch(API_URL + ruta, {
             method: metodo,
             headers: encabezados,
-            body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo)
+            body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo),
+            signal: controlador.signal
         });
-    } catch {
+    } catch (error) {
+        if (error?.name === 'AbortError') {
+            throw new ErrorApi(0, 'La API tardó demasiado en responder. Puede estar despertando en Render; intenta de nuevo en unos segundos.');
+        }
         throw new ErrorApi(0, 'No se pudo hablar con la API. Puede estar apagada, despertando en Render (tarda hasta un minuto) o bloqueando este sitio por CORS. Abre la consola con F12 para ver cuál es.');
+    } finally {
+        clearTimeout(temporizador);
     }
 
     if (respuesta.status === 204) return null;

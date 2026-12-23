@@ -1,0 +1,72 @@
+/* ==========================================================================
+   BLANK SPACE — Design Tokens (Paleta original con contraste WCAG AA)
+   ========================================================================== */
+
+:root {
+  /* Paleta original */
+  --soft-linen: #e8e2d5;
+  --shadow-gray: #22252a;
+  --surface-dark: #1a1d22;
+  --charcoal-blue: #474954;
+  --tomato: #ff6b4a;
+  --tomato-fill: #c73e1d;       /* Botones/badges con texto #ffffff (5.05:1 AA) */
+  --tomato-fill-hover: #a63216; /* Hover con texto #ffffff (6.7:1 AA) */
+  --tomato-ink: #b33618;        /* Acentos de texto sobre --soft-linen (5.0:1 AA) */
+  --acento: var(--tomato);
+  --glaucous: #7284a8;
+  --glaucous-pill: #8fa2c4;     /* Fondo glaucous legible con --shadow-gray (5.85:1 AA) */
+  --glaucous-on-dark: #9fb2d6;  /* Texto glaucous legible sobre --shadow-gray (7.2:1 AA) */
+  --white: #ffffff;
+  --black: #000000;
+  --ink-dark: #141619;
+  --fondo-imagen: #111214;
+  --text-on-dark: #f3f4f6;
+  --text-muted-dark: #b6bdc8;
+  --surface-dark-hover: #262a32;
+  --surface-elevated: #2f333d;
+  --surface-disabled: #3a3d45;
+  --surface-muted-hover: #4f5462;
+  --border-linen: #d5cfc2;
+  --border-subtle: #d5d9d2;
+  --tomato-tint-light: #fff5f2;
+  --link-muted: #3f5275;
+  --text-placeholder: #5e6678;
+  --text-muted-light: #555b66;
+  --status-success: #146c43;
+  --status-danger: #dc3545;
+
+  /* Swatches compartidos (tienda + admin) */
+  --swatch-negro: #22252a;
+  --swatch-blanco: #ffffff;
+  --swatch-naranja: #ff6b4a;
+  --swatch-azul: #4f6d9e;
+  --swatch-gris: #6c757d;
+  --swatch-verde: #198754;
+  --swatch-rojo: #dc3545;
+  --swatch-cafe: #795548;
+
+  /* Mezclas */
+  --tomato-12: color-mix(in srgb, var(--tomato) 12%, transparent);
+  --tomato-20: color-mix(in srgb, var(--tomato) 20%, transparent);
+  --tomato-35: color-mix(in srgb, var(--tomato) 35%, transparent);
+  --glaucous-8: color-mix(in srgb, var(--glaucous) 8%, transparent);
+  --glaucous-25: color-mix(in srgb, var(--glaucous) 25%, transparent);
+  --linen-20: color-mix(in srgb, var(--soft-linen) 20%, transparent);
+  --shadow-dark-88: color-mix(in srgb, var(--shadow-gray) 88%, transparent);
+  --white-8: color-mix(in srgb, var(--white) 8%, transparent);
+  --white-10: color-mix(in srgb, var(--white) 10%, transparent);
+  --white-14: color-mix(in srgb, var(--white) 14%, transparent);
+  --white-15: color-mix(in srgb, var(--white) 15%, transparent);
+  --white-25: color-mix(in srgb, var(--white) 25%, transparent);
+  --white-35: color-mix(in srgb, var(--white) 35%, transparent);
+  --white-40: color-mix(in srgb, var(--white) 40%, transparent);
+  --white-75: color-mix(in srgb, var(--white) 75%, transparent);
+  --black-15: color-mix(in srgb, var(--black) 15%, transparent);
+  --black-28: color-mix(in srgb, var(--black) 28%, transparent);
+  --black-45: color-mix(in srgb, var(--black) 45%, transparent);
+  --black-85: color-mix(in srgb, var(--black) 85%, transparent);
+
+  /* Tipografías */
+  --font-title: "Space Grotesk", sans-serif;
+  --font-text: "Inter", sans-serif;
+}

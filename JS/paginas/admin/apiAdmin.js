@@ -1,5 +1,11 @@
 import { pedir } from "../../api.js";
-import { SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_BUCKET } from "../../config.js";
+import {
+  API_URL,
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY,
+  SUPABASE_BUCKET,
+} from "../../config.js";
+import { leerToken } from "../../sesion.js";
 
 export async function cargarDatosInventario() {
   const [
@@ -58,12 +64,6 @@ export async function cargarDatosInventario() {
 }
 
 export async function subirImagenASupabase(archivo) {
-  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
-    throw new Error(
-      "Configura SUPABASE_URL y SUPABASE_ANON_KEY en JS/config.js para subir imágenes.",
-    );
-  }
-
   const baseUrl = SUPABASE_URL.replace(/\/+$/, "");
   const extension = (archivo.name.split(".").pop() || "png")
     .toLowerCase()
@@ -98,6 +98,33 @@ export async function subirImagenASupabase(archivo) {
   return `${baseUrl}/storage/v1/object/public/${SUPABASE_BUCKET}/${nombreArchivo}`;
 }
 
+export async function subirImagenAlBackend(archivo, idExistente = null) {
+  const token = leerToken();
+  const formData = new FormData();
+  formData.append("archivo", archivo);
+
+  const ruta = idExistente
+    ? `/api/imagenes-producto/${idExistente}/subir`
+    : "/api/imagenes-producto/subir";
+
+  const headers = {};
+  if (token) headers.Authorization = `Bearer ${token}`;
+
+  const respuesta = await fetch(`${API_URL}${ruta}`, {
+    method: idExistente ? "PUT" : "POST",
+    headers,
+    body: formData,
+  });
+
+  const datos = await respuesta.json().catch(() => null);
+  if (!respuesta.ok) {
+    throw new Error(
+      datos?.mensaje || `No se pudo subir la imagen (${respuesta.status}).`,
+    );
+  }
+  return datos;
+}
+
 async function resolverImagenParaProducto({
   archivo,
   idImagenExistente,
@@ -105,8 +132,7 @@ async function resolverImagenParaProducto({
   productos,
 }) {
   if (archivo) {
-    const imagenUrl = await subirImagenASupabase(archivo);
-
+    let idReemplazar = null;
     if (productoActual?.imagenProductoId) {
       const usadaEnOtro = productos.some(
         (p) =>
@@ -116,19 +142,29 @@ async function resolverImagenParaProducto({
           ),
       );
       if (!usadaEnOtro) {
-        const actualizada = await pedir(
-          `/api/imagenes-producto/${productoActual.imagenProductoId}`,
-          { metodo: "PUT", cuerpo: { imagenUrl } },
-        );
-        return actualizada.id;
+        idReemplazar = productoActual.imagenProductoId;
       }
     }
 
-    const creada = await pedir("/api/imagenes-producto", {
-      metodo: "POST",
-      cuerpo: { imagenUrl },
-    });
-    return creada.id;
+    // Prioriza Supabase Storage si está configurado en JS/config.js; si no, sube al backend
+    if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+      const imagenUrl = await subirImagenASupabase(archivo);
+      if (idReemplazar) {
+        const actualizada = await pedir(`/api/imagenes-producto/${idReemplazar}`, {
+          metodo: "PUT",
+          cuerpo: { imagenUrl },
+        });
+        return actualizada.id;
+      }
+      const creada = await pedir("/api/imagenes-producto", {
+        metodo: "POST",
+        cuerpo: { imagenUrl },
+      });
+      return creada.id;
+    }
+
+    const guardada = await subirImagenAlBackend(archivo, idReemplazar);
+    return guardada.id;
   }
 
   if (idImagenExistente) return idImagenExistente;
