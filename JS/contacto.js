@@ -1,7 +1,7 @@
 const formulario = document.getElementById("formulario");
 
 function enviar(evento) {
-  evento.preventDefault(); // Evita que el formulario se envie por defecto para hacer la validacion
+  evento.preventDefault();
 
   const esValido = validar(
     validarNombre(),
@@ -12,40 +12,42 @@ function enviar(evento) {
 
   if (esValido) {
     formulario.submit();
+  } else {
+    formulario.querySelector('[aria-invalid="true"]')?.focus();
   }
 }
 
 function validar(nombre, correo, telefono, mensaje) {
-  if (nombre && correo && telefono && mensaje) {
-    return true;
-  } else {
-    return false;
-  }
+  return Boolean(nombre && correo && telefono && mensaje);
 }
 
 function marcarInvalido(input) {
   input.classList.remove("is-valid");
   input.classList.add("is-invalid");
+  input.setAttribute("aria-invalid", "true");
   return false;
 }
 
 function marcarValido(input) {
   input.classList.remove("is-invalid");
   input.classList.add("is-valid");
+  input.removeAttribute("aria-invalid");
   return true;
 }
 
 function validarTelefono() {
   const input = document.getElementById("telefono");
   const valor = input.value.trim();
-  const regex = /^[0-9]+$/; // asegura que desde el inicio "^" sea solo numeros "[0-9]" hasta el final "$"
 
-  if (
-    valor === "" ||
-    !regex.test(valor) ||
-    valor.length < 9 ||
-    valor.length > 11
-  ) {
+  // El teléfono es opcional; si el usuario escribe uno, toleramos espacios y guiones
+  if (valor === "") {
+    input.classList.remove("is-invalid", "is-valid");
+    input.removeAttribute("aria-invalid");
+    return true;
+  }
+
+  const soloDigitos = valor.replace(/[\s\-()+]/g, "");
+  if (!/^[0-9]{9,11}$/.test(soloDigitos)) {
     return marcarInvalido(input);
   }
   return marcarValido(input);
@@ -55,7 +57,7 @@ function validarMensaje() {
   const input = document.getElementById("mensaje");
   const valor = input.value.trim();
 
-  if (valor === "" || valor.length < 50) {
+  if (valor.length < 15) {
     return marcarInvalido(input);
   }
   return marcarValido(input);
@@ -64,7 +66,7 @@ function validarMensaje() {
 function validarCorreo() {
   const input = document.getElementById("email");
   const valor = input.value.trim();
-  const regex = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/; // asegura que desde el inicio "^" haya texto "[a-zA-Z0-9_.+-]" luego "@" luego texto "[a-zA-Z0-9-] luego un punto "\."
+  const regex = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
 
   if (valor === "" || !regex.test(valor)) {
     return marcarInvalido(input);
@@ -75,10 +77,9 @@ function validarCorreo() {
 function validarNombre() {
   const input = document.getElementById("nombre");
   const valor = input.value.trim();
-  const regex = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/; // regex se asegura que desde el inicio "^" hasta el final "$" solo haya letras del alfabeto "a-zA-Z", acentos "áéíóúÁÉÍÓÚñÑ", espacios "\s" y letra ñ
+  const regex = /^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/;
 
   if (valor === "" || !regex.test(valor) || valor.indexOf(" ") === -1) {
-    // (valor.indexOf(' ') Ubica donde hay un espacio)  === -1 obliga a que hayan 2 palabras dado que hay 2 espacios
     return marcarInvalido(input);
   }
   return marcarValido(input);
